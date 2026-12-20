@@ -1,0 +1,2137 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>جمعية فاتين للتايكواندو | Fatine Taekwondo</title>
+  <meta name="description" content="الموقع الرسمي لجمعية فاتين للتايكواندو، وادي زم. تداريب، انضباط، وصناعة الأبطال." />
+  <meta name="referrer" content="no-referrer-when-downgrade" />
+  <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+  <link id="site-favicon" rel="icon" type="image/jpeg" href="img/logo-dark.jpg" />
+
+  <!-- Arcade Fighting-Game Display Fonts + Crisp Arabic -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800;900&family=Chakra+Petch:ital,wght@0,500;0,700;1,700&family=Tajawal:wght@300;400;700&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            kof: {
+              red: '#FF1E3C',
+              darkred: '#B80C24',
+              amber: '#FFB703',
+              orange: '#FF6B00',
+              cyan: '#00B4D8',
+              dark: '#07090F',
+              panel: '#0F131E',
+              steel: '#192030',
+              border: '#2B354C'
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --hero-min-h: clamp(490px, 80vh, 840px);
+    }
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden !important;
+      overflow-x: clip !important;
+      margin: 0;
+      padding: 0;
+    }
+    main, section, header, footer {
+      max-width: 100%;
+      overflow-x: clip;
+    }
+    html {
+      font-size: clamp(14px, 0.85vw + 10px, 17px);
+    }
+    img, iframe, svg {
+      max-width: 100%;
+    }
+    #tkd-scroll-widget {
+      max-width: calc(100vw - 24px);
+    }
+    @media (min-width: 1920px) {
+      html { font-size: 20px; }
+      .kof-wrap { max-width: 1620px !important; }
+    }
+    body {
+      overflow-x: hidden;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+    body[data-lang="ar"] { font-family: 'Cairo', 'Tajawal', sans-serif; }
+    body:not([data-lang="ar"]) { font-family: 'Chakra Petch', sans-serif; }
+
+    .arcade-font { font-family: 'Chakra Petch', 'Cairo', sans-serif; font-style: italic; }
+    .quote-refined {
+      font-family: 'Tajawal', 'Chakra Petch', sans-serif;
+      font-weight: 300;
+      line-height: 1.95;
+    }
+
+    /* Slanted PS2/PS3 KOF Fighting-Game Skew */
+    .kof-skew { transform: skewX(-10deg); }
+    .kof-unskew { transform: skewX(10deg); }
+
+    /* Accessible keyboard focus indicator across all interactive controls */
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible {
+      outline: 2px solid #FFB703;
+      outline-offset: 2px;
+    }
+
+    /* Chamfered Fighter Card Corners (clip-path PS2/PS3 HUD look) */
+    .fighter-frame {
+      clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 18px 100%, 0 calc(100% - 18px));
+    }
+    .kof-btn-clip {
+      clip-path: polygon(12px 0, 100% 0, calc(100% - 12px) 100%, 0 100%);
+    }
+
+    /* Electric Neon Accent Line under Navbar */
+    @keyframes energySweep {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+    .energy-line {
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #FF1E3C, #FFB703, #00B4D8, transparent);
+      background-size: 200% 100%;
+      animation: energySweep 4s linear infinite;
+    }
+
+    /* Scroll Reveal Step-by-Step Stagger */
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(44px) scale(0.94);
+      transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: opacity, transform;
+    }
+    .reveal-item.is-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* Fighter Card Hover Slash & Hit-Flash on Click */
+    .fighter-card {
+      position: relative;
+      cursor: pointer;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .fighter-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.45) 50%, transparent 65%);
+      transform: translateX(-140%);
+      pointer-events: none;
+      z-index: 15;
+    }
+    .fighter-card:hover {
+      transform: translateY(-6px) scale(1.02);
+      box-shadow: 0 0 28px rgba(255, 30, 60, 0.45), 0 0 12px rgba(255, 183, 3, 0.3);
+    }
+    .fighter-card:hover::after {
+      transform: translateX(140%);
+      transition: transform 0.55s ease-out;
+    }
+    .fighter-card.hit-flash {
+      animation: hitImpact 0.35s ease-out;
+    }
+    @keyframes hitImpact {
+      0% { transform: scale(0.96); filter: brightness(2.2) contrast(1.2); }
+      40% { transform: scale(1.04) rotate(-0.8deg); filter: brightness(1.5); }
+      100% { transform: scale(1); filter: brightness(1); }
+    }
+
+    /* Fighter Modal Entrance */
+    @keyframes modalSlam {
+      0% { opacity: 0; transform: scale(0.86) skewX(-6deg) translateY(20px); }
+      100% { opacity: 1; transform: scale(1) skewX(0deg) translateY(0); }
+    }
+    .modal-slam {
+      animation: modalSlam 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes barFill {
+      from { width: 0%; }
+    }
+    .stat-bar-anim {
+      animation: barFill 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes spinOnce {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .spin-once { animation: spinOnce 0.5s ease-in-out; }
+
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(14px) skewX(-6deg); }
+      to { opacity: 1; transform: translateY(0) skewX(0deg); }
+    }
+    .toast-enter { animation: toastIn 0.22s ease-out forwards; }
+
+    /* Smooth Cosmic Space-Drop Floating Pill Animation (No Sharp Corners) */
+    @keyframes cosmicDrop {
+      0% {
+        opacity: 0;
+        transform: translateY(-130px) scale(0.55) rotate(-8deg);
+        filter: blur(6px) drop-shadow(0 -22px 26px rgba(0, 180, 216, 0.9));
+      }
+      55% {
+        opacity: 1;
+        transform: translateY(10px) scale(1.06) rotate(2deg);
+        filter: blur(0px) drop-shadow(0 0 18px rgba(255, 183, 3, 0.65));
+      }
+      78% {
+        transform: translateY(-4px) scale(0.98) rotate(-1deg);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1) rotate(0deg);
+        filter: blur(0px) drop-shadow(0 0 0 transparent);
+      }
+    }
+    .nav-space-drop,
+    .nav-space-drop-straight {
+      opacity: 0;
+      animation: cosmicDrop 1.05s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .cosmic-pill {
+      border-radius: 9999px;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, background-color 0.25s ease, border-color 0.25s ease;
+    }
+    .cosmic-pill:hover {
+      transform: translateY(-3px) scale(1.05);
+      box-shadow: 0 8px 22px rgba(255, 30, 60, 0.35), 0 0 14px rgba(0, 180, 216, 0.35);
+    }
+
+    /* Dynamic Scroll Progress Bar */
+    #scroll-progress-bar {
+      position: fixed;
+      top: 0;
+      inset-inline-start: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, #FF1E3C, #FFB703, #1E3A8A);
+      z-index: 120;
+      transition: width 0.08s linear;
+      box-shadow: 0 0 10px rgba(255, 30, 60, 0.7);
+    }
+
+    /* Tall 3D Coverflow Gallery Card (Blurred Side Photos + Sharp Top Center Photo) */
+    .cf-stage {
+      position: relative;
+      height: clamp(360px, 56vw, 540px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      perspective: 1200px;
+      touch-action: pan-y;
+      user-select: none;
+      cursor: grab;
+    }
+    .cf-stage:active { cursor: grabbing; }
+    .cf-slide {
+      position: absolute;
+      width: clamp(230px, 76vw, 540px);
+      height: clamp(280px, 50vw, 450px);
+      border-radius: 18px;
+      overflow: hidden;
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+                  opacity 0.5s ease,
+                  filter 0.5s ease,
+                  box-shadow 0.5s ease;
+      border: 2px solid rgba(255, 255, 255, 0.16);
+      background: rgba(7, 9, 15, 0.92);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
+      will-change: transform, opacity, filter;
+    }
+    .cf-slide img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 12px;
+      pointer-events: none;
+      display: block;
+    }
+
+    /* Floating Taekwondo Belt Scroll-Reactive Tracker */
+    #tkd-scroll-widget {
+      position: fixed;
+      bottom: 20px;
+      inset-inline-end: 18px;
+      z-index: 90;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 9999px;
+      background: rgba(11, 15, 25, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+      transition: transform 0.2s ease, border-color 0.3s ease;
+      cursor: pointer;
+    }
+    #tkd-scroll-widget:hover { transform: scale(1.06); }
+    #tkd-belt-swatch {
+      width: 28px;
+      height: 10px;
+      border-radius: 999px;
+      background: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      position: relative;
+      transition: background-color 0.35s ease, box-shadow 0.35s ease;
+    }
+    #tkd-belt-swatch::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: -2px;
+      width: 6px;
+      height: 14px;
+      background: inherit;
+      transform: translateX(-50%) rotate(15deg);
+      border-radius: 2px;
+      border: inherit;
+    }
+    .cf-slide.is-active {
+      border-color: #FFB703;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), 0 0 28px rgba(255, 30, 60, 0.4);
+      cursor: pointer;
+    }
+    .cf-slide:not(.is-active) {
+      cursor: pointer;
+    }
+
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #07090F; }
+    ::-webkit-scrollbar-thumb { background: linear-gradient(#FF1E3C, #FFB703); }
+  </style>
+</head>
+<body data-lang="ar" class="bg-[#ECEFF4] text-[#0D1321] dark:bg-[#07090F] dark:text-slate-100 antialiased selection:bg-kof-red selection:text-white">
+  <div id="scroll-progress-bar" aria-hidden="true"></div>
+
+  <!-- Live Taekwondo Scroll-Reactive Belt Rank Tracker (Click to return to top) -->
+  <button type="button" id="tkd-scroll-widget" title="Taekwondo Scroll Belt Tracker" aria-label="Scroll belt rank">
+    <span id="tkd-belt-swatch"></span>
+    <span id="tkd-belt-label" class="text-[11px] font-black uppercase tracking-wider text-white">0%</span>
+  </button>
+
+  <!-- ===================== ARCADE KOF NAVBAR ===================== -->
+  <header id="navbar" class="fixed top-0 inset-x-0 z-50 bg-white/95 dark:bg-[#07090F]/95 backdrop-blur-lg transition-transform duration-300 ease-in-out will-change-transform">
+    <div class="kof-wrap max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 md:h-20 gap-3">
+
+        <!-- Brand + Reload -->
+        <button type="button" id="brand-reload-btn" class="nav-space-drop-straight flex items-center gap-3 shrink-0 group focus:outline-none" style="animation-delay:0.05s" data-i18n-title="reloadTitle" title="إعادة تحميل الصفحة من البداية">
+          <div class="w-11 h-11 rounded-full overflow-hidden ring-2 ring-kof-red shadow-[0_0_16px_rgba(255,30,60,0.45)] bg-white dark:bg-[#0B0F19] group-hover:scale-110 transition-transform">
+            <img id="nav-logo-img" src="img/logo-dark.jpg" alt="Association Fatine Taekwondo" class="w-full h-full object-cover" />
+          </div>
+          <div class="text-start leading-none">
+            <span class="block text-xl font-black tracking-tight text-slate-900 dark:text-white" data-i18n="brandName">فاتين</span>
+            <span class="block text-[10px] font-bold uppercase tracking-[0.22em] text-kof-red mt-0.5 arcade-font" data-i18n="brandSub">TAEKWONDO</span>
+          </div>
+        </button>
+
+        <!-- Nav Links: Rounded Floating Cosmic Pills Dropping from Space -->
+        <nav class="hidden lg:flex items-center gap-2" aria-label="Main Navigation">
+          <a href="#home" class="nav-link nav-space-drop cosmic-pill inline-flex items-center gap-2 px-3.5 py-2 text-xs xl:text-sm font-bold text-slate-800 dark:text-slate-100 bg-slate-100/90 dark:bg-white/10 border border-slate-300/80 dark:border-white/15 hover:bg-kof-red hover:text-white hover:border-kof-red group" style="animation-delay:0.10s">
+            <span class="w-6 h-6 rounded-full bg-kof-red/15 dark:bg-kof-red/25 group-hover:bg-white/25 flex items-center justify-center"><i data-lucide="home" class="w-3.5 h-3.5 text-kof-red group-hover:text-white"></i></span>
+            <span data-i18n="navHome">الرئيسية</span>
+          </a>
+          <a href="#coaches" class="nav-link nav-space-drop cosmic-pill inline-flex items-center gap-2 px-3.5 py-2 text-xs xl:text-sm font-bold text-slate-800 dark:text-slate-100 bg-slate-100/90 dark:bg-white/10 border border-slate-300/80 dark:border-white/15 hover:bg-kof-red hover:text-white hover:border-kof-red group" style="animation-delay:0.22s">
+            <span class="w-6 h-6 rounded-full bg-kof-amber/20 group-hover:bg-white/25 flex items-center justify-center"><i data-lucide="shield" class="w-3.5 h-3.5 text-kof-amber group-hover:text-white"></i></span>
+            <span data-i18n="navCoaches">المدربون</span>
+          </a>
+          <a href="#champions" class="nav-link nav-space-drop cosmic-pill inline-flex items-center gap-2 px-3.5 py-2 text-xs xl:text-sm font-bold text-slate-800 dark:text-slate-100 bg-slate-100/90 dark:bg-white/10 border border-slate-300/80 dark:border-white/15 hover:bg-kof-red hover:text-white hover:border-kof-red group" style="animation-delay:0.34s">
+            <span class="w-6 h-6 rounded-full bg-kof-amber/20 group-hover:bg-white/25 flex items-center justify-center"><i data-lucide="trophy" class="w-3.5 h-3.5 text-kof-amber group-hover:text-white"></i></span>
+            <span data-i18n="navChampions">الأبطال</span>
+          </a>
+          <a href="#register" class="nav-link nav-space-drop cosmic-pill inline-flex items-center gap-2 px-3.5 py-2 text-xs xl:text-sm font-bold text-slate-800 dark:text-slate-100 bg-slate-100/90 dark:bg-white/10 border border-slate-300/80 dark:border-white/15 hover:bg-[#1E3A8A] hover:text-white hover:border-[#1E3A8A] group" style="animation-delay:0.46s">
+            <span class="w-6 h-6 rounded-full bg-kof-cyan/20 group-hover:bg-white/25 flex items-center justify-center"><i data-lucide="user-plus" class="w-3.5 h-3.5 text-kof-cyan group-hover:text-white"></i></span>
+            <span data-i18n="navRegister">التسجيل</span>
+          </a>
+          <a href="#reviews" class="nav-link nav-space-drop cosmic-pill inline-flex items-center gap-2 px-3.5 py-2 text-xs xl:text-sm font-bold text-slate-800 dark:text-slate-100 bg-slate-100/90 dark:bg-white/10 border border-slate-300/80 dark:border-white/15 hover:bg-kof-red hover:text-white hover:border-kof-red group" style="animation-delay:0.58s">
+            <span class="w-6 h-6 rounded-full bg-kof-amber/20 group-hover:bg-white/25 flex items-center justify-center"><i data-lucide="star" class="w-3.5 h-3.5 text-kof-amber group-hover:text-white"></i></span>
+            <span data-i18n="navReviews">التقييمات</span>
+          </a>
+          <a href="#location" class="nav-link nav-space-drop cosmic-pill inline-flex items-center gap-2 px-3.5 py-2 text-xs xl:text-sm font-bold text-slate-800 dark:text-slate-100 bg-slate-100/90 dark:bg-white/10 border border-slate-300/80 dark:border-white/15 hover:bg-[#1E3A8A] hover:text-white hover:border-[#1E3A8A] group" style="animation-delay:0.70s">
+            <span class="w-6 h-6 rounded-full bg-kof-red/15 dark:bg-kof-red/25 group-hover:bg-white/25 flex items-center justify-center"><i data-lucide="map-pin" class="w-3.5 h-3.5 text-kof-red group-hover:text-white"></i></span>
+            <span data-i18n="navLocation">الموقع</span>
+          </a>
+        </nav>
+
+        <!-- Controls -->
+        <div class="nav-space-drop-straight flex items-center gap-1.5 sm:gap-2" style="animation-delay:0.7s">
+          <button type="button" id="refresh-btn" class="cosmic-pill h-9 px-3 rounded-full border border-kof-red/50 bg-slate-100/90 dark:bg-white/10 text-slate-900 dark:text-kof-amber hover:bg-kof-red hover:text-white transition flex items-center gap-1.5 text-xs font-bold" data-i18n-title="reloadTitle">
+            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5" id="refresh-icon"></i>
+            <span class="hidden xl:inline" data-i18n="navReload">تحديث</span>
+          </button>
+
+          <div class="relative">
+            <button type="button" id="lang-menu-btn" class="cosmic-pill h-9 rounded-full flex items-center gap-1.5 px-3 border border-slate-300/80 dark:border-white/15 bg-slate-100/90 dark:bg-white/10 text-slate-900 dark:text-white hover:border-kof-amber transition text-xs font-extrabold uppercase">
+              <i data-lucide="globe" class="w-3.5 h-3.5 text-kof-red"></i>
+              <span id="current-lang-label">AR</span>
+              <i data-lucide="chevron-down" class="w-3 h-3 opacity-70"></i>
+            </button>
+            <div id="lang-dropdown" class="hidden absolute end-0 mt-2 w-36 rounded-2xl bg-white dark:bg-kof-panel border border-kof-red/60 shadow-2xl p-1.5 z-50">
+              <button type="button" data-lang-select="ar" class="lang-opt rounded-xl w-full flex items-center justify-between px-3 py-2 text-xs font-bold hover:bg-kof-red hover:text-white transition"><span>العربية</span><span>AR</span></button>
+              <button type="button" data-lang-select="en" class="lang-opt rounded-xl w-full flex items-center justify-between px-3 py-2 text-xs font-bold hover:bg-kof-red hover:text-white transition"><span>English</span><span>EN</span></button>
+              <button type="button" data-lang-select="fr" class="lang-opt rounded-xl w-full flex items-center justify-between px-3 py-2 text-xs font-bold hover:bg-kof-red hover:text-white transition"><span>Français</span><span>FR</span></button>
+              <button type="button" data-lang-select="es" class="lang-opt rounded-xl w-full flex items-center justify-between px-3 py-2 text-xs font-bold hover:bg-kof-red hover:text-white transition"><span>Español</span><span>ES</span></button>
+            </div>
+          </div>
+
+          <button type="button" id="theme-toggle" class="cosmic-pill h-9 w-9 rounded-full border border-slate-300/80 dark:border-white/15 bg-slate-100/90 dark:bg-white/10 text-slate-800 dark:text-kof-amber hover:border-kof-amber flex items-center justify-center transition" aria-label="Toggle theme">
+            <i data-lucide="moon" class="w-4 h-4 block dark:hidden"></i>
+            <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
+          </button>
+
+          <button type="button" id="mobile-menu-btn" class="cosmic-pill lg:hidden h-9 w-9 rounded-full border border-slate-300/80 dark:border-white/15 bg-slate-100/90 dark:bg-white/10 flex items-center justify-center" aria-label="Menu">
+            <i data-lucide="menu" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+
+      <div id="mobile-menu" class="hidden lg:hidden pb-4 pt-3 border-t border-slate-200 dark:border-kof-border">
+        <div class="grid grid-cols-2 gap-2">
+          <a href="#home" class="mobile-nav-link flex items-center gap-2 px-3.5 py-2.5 rounded-full text-sm font-bold border border-slate-300/60 dark:border-white/15 bg-slate-100/90 dark:bg-white/10"><i data-lucide="home" class="w-4 h-4 text-kof-red"></i><span data-i18n="navHome">الرئيسية</span></a>
+          <a href="#coaches" class="mobile-nav-link flex items-center gap-2 px-3.5 py-2.5 rounded-full text-sm font-bold border border-slate-300/60 dark:border-white/15 bg-slate-100/90 dark:bg-white/10"><i data-lucide="shield" class="w-4 h-4 text-kof-amber"></i><span data-i18n="navCoaches">المدربون</span></a>
+          <a href="#champions" class="mobile-nav-link flex items-center gap-2 px-3.5 py-2.5 rounded-full text-sm font-bold border border-slate-300/60 dark:border-white/15 bg-slate-100/90 dark:bg-white/10"><i data-lucide="trophy" class="w-4 h-4 text-kof-amber"></i><span data-i18n="navChampions">الأبطال</span></a>
+          <a href="#register" class="mobile-nav-link flex items-center gap-2 px-3.5 py-2.5 rounded-full text-sm font-bold border border-slate-300/60 dark:border-white/15 bg-slate-100/90 dark:bg-white/10"><i data-lucide="user-plus" class="w-4 h-4 text-kof-cyan"></i><span data-i18n="navRegister">التسجيل</span></a>
+          <a href="#reviews" class="mobile-nav-link flex items-center gap-2 px-3.5 py-2.5 rounded-full text-sm font-bold border border-slate-300/60 dark:border-white/15 bg-slate-100/90 dark:bg-white/10"><i data-lucide="star" class="w-4 h-4 text-kof-amber"></i><span data-i18n="navReviews">التقييمات</span></a>
+          <a href="#location" class="mobile-nav-link flex items-center gap-2 px-3.5 py-2.5 rounded-full text-sm font-bold border border-slate-300/60 dark:border-white/15 bg-slate-100/90 dark:bg-white/10"><i data-lucide="map-pin" class="w-4 h-4 text-kof-red"></i><span data-i18n="navLocation">الموقع</span></a>
+        </div>
+      </div>
+    </div>
+    <div class="energy-line w-full"></div>
+  </header>
+
+  <main>
+    <!-- ===================== HERO (KOF FULL EMBLEM ARENA) ===================== -->
+    <section id="home" class="relative pt-16 md:pt-20 min-h-[var(--hero-min-h)] flex items-center overflow-hidden bg-white dark:bg-[#0B0F19] transition-colors duration-300">
+      <div class="absolute inset-0 flex items-center justify-center pointer-events-none select-none overflow-hidden">
+        <img
+          id="hero-banner-img"
+          src="img/logo-dark.jpg"
+          alt="Association Fatine Taekwondo Oued-Zem"
+          class="w-full h-full object-contain object-center transition-opacity duration-300"
+        />
+      </div>
+
+      <!-- Arcade scanlines & directional readability gradient -->
+      <div class="absolute inset-0 pointer-events-none bg-gradient-to-b from-white/65 via-white/30 to-[#ECEFF4] dark:from-[#07090F]/70 dark:via-[#07090F]/35 dark:to-[#07090F]"></div>
+      <div class="absolute inset-0 pointer-events-none rtl:bg-gradient-to-l ltr:bg-gradient-to-r from-white/90 via-white/40 to-transparent dark:from-[#07090F]/92 dark:via-[#07090F]/45 dark:to-transparent"></div>
+
+      <div class="relative z-10 kof-wrap max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-16 md:py-24">
+        <div class="max-w-2xl reveal-item">
+          <div class="inline-block bg-gradient-to-r from-kof-red to-kof-orange px-4 py-1 kof-skew mb-5 shadow-[0_0_20px_rgba(255,30,60,0.45)]">
+            <span class="block kof-unskew text-xs font-black uppercase tracking-[0.2em] text-white" data-i18n="heroBadge">OUED-ZEM • TAEKWONDO ARENA</span>
+          </div>
+
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-black text-slate-900 dark:text-white leading-[1.1] tracking-tight mb-5 drop-shadow-[0_4px_20px_rgba(0,0,0,0.5)]" data-i18n="heroTitle">
+            جمعية <span class="text-kof-red">فاتين</span> للتايكواندو
+          </h1>
+
+          <p class="text-base sm:text-lg font-medium text-slate-800 dark:text-slate-200 leading-[1.7] max-w-xl mb-8 drop-shadow-sm dark:drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)]" data-i18n="heroSubtitle">
+            مدرسة للأخلاق والانضباط وصناعة الأبطال. برامج تدريبية متكاملة للأطفال والشباب والكبار تحت إشراف طاقم تقني مؤهل.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-4">
+            <a href="#register" class="kof-btn-clip inline-flex items-center justify-center gap-2 px-8 py-4 bg-gradient-to-r from-kof-red via-kof-red to-kof-orange hover:from-[#C8102E] hover:to-[#D9480F] text-white font-black text-sm sm:text-base uppercase tracking-wider shadow-[0_0_24px_rgba(255,30,60,0.55)] transition transform hover:scale-105">
+              <i data-lucide="zap" class="w-5 h-5 text-kof-amber"></i>
+              <span data-i18n="heroCtaPrimary">سجّل الآن</span>
+            </a>
+            <a href="#champions" class="kof-btn-clip inline-flex items-center justify-center gap-2 px-8 py-4 bg-slate-900/90 dark:bg-kof-steel/90 border-2 border-kof-amber text-white hover:bg-kof-amber hover:text-black font-black text-sm sm:text-base uppercase tracking-wider transition">
+              <i data-lucide="trophy" class="w-5 h-5"></i>
+              <span data-i18n="navChampions">الأبطال</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== KOF STATS HUD BAR ===================== -->
+    <section class="relative z-20 -mt-6 px-4 sm:px-6 lg:px-8">
+      <div class="kof-wrap max-w-6xl mx-auto grid grid-cols-2 lg:grid-cols-4 gap-3">
+        <div class="fighter-frame bg-white dark:bg-kof-panel border border-slate-300 dark:border-kof-border border-b-2 border-b-kof-red p-4 text-center shadow-lg">
+          <p class="text-3xl font-black text-kof-red arcade-font">02</p>
+          <p class="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300" data-i18n="statCoaches">مدربين مؤهلين</p>
+        </div>
+        <div class="fighter-frame bg-white dark:bg-kof-panel border border-slate-300 dark:border-kof-border border-b-2 border-b-kof-red p-4 text-center shadow-lg">
+          <p class="text-3xl font-black text-kof-amber arcade-font">08</p>
+          <p class="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300" data-i18n="statChampions">أبطال متميزين</p>
+        </div>
+        <div class="fighter-frame bg-white dark:bg-kof-panel border border-slate-300 dark:border-kof-border border-b-2 border-b-kof-red p-4 text-center shadow-lg">
+          <p class="text-3xl font-black text-kof-cyan arcade-font" id="stat-avg-rating">5.0</p>
+          <p class="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300" data-i18n="statRating">تقييم الأعضاء</p>
+        </div>
+        <div class="fighter-frame bg-white dark:bg-kof-panel border border-slate-300 dark:border-kof-border border-b-2 border-b-kof-red p-4 text-center shadow-lg">
+          <p class="text-3xl font-black text-slate-900 dark:text-white arcade-font">04</p>
+          <p class="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300" data-i18n="statLangs">لغات معتمدة</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== MOTIVATIONAL QUOTE (Thin Refined Font) ===================== -->
+    <section class="py-16 md:py-24 px-4 sm:px-6 lg:px-8">
+      <div class="kof-wrap max-w-4xl mx-auto">
+        <div class="relative fighter-frame bg-white dark:bg-kof-panel border border-slate-300 dark:border-kof-border border-s-4 border-s-kof-amber p-8 sm:p-12 text-center shadow-2xl">
+          <p class="quote-refined text-xl sm:text-2xl md:text-3xl text-slate-900 dark:text-slate-100" data-i18n="quoteText">
+            «لا تنتظر حتى تصبح قوياً لتبدأ… ابدأ اليوم، فكل ضربةٍ وتمرينٍ وانحناءة احترام تصنع منك بطلاً داخل البساط وخارجه. في جمعية فاتين، الخطوة الأولى هي بداية المجد.»
+          </p>
+          <div class="mt-6 inline-block px-4 py-1 bg-kof-red/10 dark:bg-kof-red/20 border border-kof-red/40 kof-skew">
+            <span class="block kof-unskew text-xs font-extrabold uppercase tracking-[0.2em] text-kof-red" data-i18n="quoteAuthor">جمعية فاتين للتايكواندو</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== COACHES (2) — CLICKABLE FOR EFFECT ===================== -->
+    <section id="coaches" class="py-16 md:py-24 px-4 sm:px-6 lg:px-8 bg-slate-200/60 dark:bg-[#0B0E17] border-y border-slate-300 dark:border-kof-border">
+      <div class="kof-wrap max-w-7xl mx-auto">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-[0.18em] text-kof-red mb-1.5" data-i18n="coachesKicker">الطاقم التقني</p>
+            <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 dark:text-white tracking-tight" data-i18n="coachesTitle">مدربو جمعية فاتين</h2>
+          </div>
+          <p class="text-sm text-slate-600 dark:text-slate-300 max-w-md" data-i18n="coachesSub">اضغط على أي صورة لعرض بطاقة المدرب بتأثير احترافي.</p>
+        </div>
+        <div id="coaches-grid" class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto"></div>
+      </div>
+    </section>
+
+    <!-- ===================== CHAMPIONS (8) — KOF CHARACTER SELECT ===================== -->
+    <section id="champions" class="py-16 md:py-24 px-4 sm:px-6 lg:px-8">
+      <div class="kof-wrap max-w-7xl mx-auto">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-[0.18em] text-kof-amber mb-1.5" data-i18n="championsKicker">لوحة الشرف</p>
+            <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 dark:text-white tracking-tight" data-i18n="championsTitle">أبطال جمعية فاتين</h2>
+          </div>
+          <p class="text-sm text-slate-600 dark:text-slate-300 max-w-md" data-i18n="championsSub">8 أبطال يرفعون راية الجمعية عالياً في مختلف البطولات والمنافسات.</p>
+        </div>
+        <div id="champions-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-6"></div>
+      </div>
+    </section>
+
+    <!-- ===================== GALLERY COVERFLOW CARD (Blurred Sides + Active Center) ===================== -->
+    <section id="gallery" class="py-16 md:py-24 px-4 sm:px-6 lg:px-8 border-t border-slate-300 dark:border-kof-border">
+      <div class="kof-wrap max-w-7xl mx-auto">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-[0.18em] text-kof-red mb-1.5" data-i18n="galKicker">معرض الصور</p>
+            <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 dark:text-white tracking-tight" data-i18n="galTitle">لحظات من القاعة والبطولات</h2>
+          </div>
+          <p class="text-sm text-slate-600 dark:text-slate-300 max-w-md" data-i18n="galSub">اسحب يميناً أو يساراً أو اضغط على أي صورة جانبية لعرضها في المقدمة.</p>
+        </div>
+
+        <!-- Wide/Tall Interactive Coverflow Card -->
+        <div class="fighter-frame relative bg-gradient-to-b from-slate-900 via-[#0C1220] to-[#07090F] border border-slate-300 dark:border-kof-border shadow-2xl px-2 sm:px-6 py-8 sm:py-10 overflow-hidden">
+          <!-- Scroll-reactive Taekwondo kick silhouette gliding horizontally as you scroll -->
+          <svg id="tkd-kick-parallax" viewBox="0 0 220 140" class="hidden sm:block absolute bottom-4 left-4 w-48 h-auto opacity-[0.07] text-white pointer-events-none select-none transition-transform duration-100" fill="currentColor" aria-hidden="true">
+            <circle cx="96" cy="24" r="13" />
+            <path d="M88 40 L114 44 L132 76 L194 48 L200 62 L126 98 L104 78 L86 122 L70 116 L84 68 L62 60 L66 46 Z" />
+          </svg>
+          <!-- Dynamic blurred backdrop synced with active photo -->
+          <img id="cf-backdrop" src="" alt="" aria-hidden="true" class="absolute inset-0 w-full h-full object-cover blur-2xl opacity-30 scale-110 pointer-events-none transition-all duration-500" />
+          <div class="absolute inset-0 bg-gradient-to-b from-[#07090F]/70 via-[#07090F]/45 to-[#07090F]/85 pointer-events-none"></div>
+
+          <!-- Physical Left / Right Controls (always match actual screen direction) -->
+          <button type="button" id="cf-prev-btn" class="absolute top-1/2 -translate-y-1/2 left-3 sm:left-5 z-40 w-11 h-11 rounded-full bg-black/55 hover:bg-kof-red text-white border border-white/30 backdrop-blur-md flex items-center justify-center transition shadow-lg" aria-label="Previous photo">
+            <i data-lucide="chevron-left" class="w-5 h-5"></i>
+          </button>
+          <button type="button" id="cf-next-btn" class="absolute top-1/2 -translate-y-1/2 right-3 sm:right-5 z-40 w-11 h-11 rounded-full bg-black/55 hover:bg-kof-red text-white border border-white/30 backdrop-blur-md flex items-center justify-center transition shadow-lg" aria-label="Next photo">
+            <i data-lucide="chevron-right" class="w-5 h-5"></i>
+          </button>
+
+          <!-- 3D Coverflow Stage -->
+          <div id="cf-stage" class="cf-stage relative z-10"></div>
+
+          <!-- Counter & Dots -->
+          <div class="relative z-20 mt-6 flex flex-col sm:flex-row items-center justify-center gap-4">
+            <span id="cf-counter" class="px-3 py-1 rounded-full bg-black/50 border border-white/20 text-kof-amber text-xs font-extrabold tracking-widest arcade-font">1 / 10</span>
+            <div id="cf-dots" class="flex flex-wrap items-center justify-center gap-2"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== REGISTRATION FORM (Direct WhatsApp) ===================== -->
+    <section id="register" class="py-16 md:py-24 px-4 sm:px-6 lg:px-8 bg-slate-200/60 dark:bg-[#0B0E17] border-y border-slate-300 dark:border-kof-border">
+      <div class="kof-wrap max-w-4xl mx-auto">
+        <div class="fighter-frame bg-white dark:bg-kof-panel border-2 border-kof-red/70 shadow-[0_0_40px_rgba(255,30,60,0.18)] overflow-hidden">
+          <div class="bg-gradient-to-r from-kof-red via-[#D90429] to-kof-orange px-6 sm:px-10 py-8 text-white">
+            <p class="text-xs font-bold uppercase tracking-[0.18em] text-amber-200 mb-1.5" data-i18n="regKicker">انضم إلينا</p>
+            <h2 class="text-2xl sm:text-3xl font-black mb-1" data-i18n="regTitle">استمارة التسجيل في الجمعية</h2>
+            <p class="text-sm text-red-50" data-i18n="regSub">املأ البيانات التالية وسنتواصل معك لتأكيد التسجيل وموعد أول حصة تدريبية.</p>
+          </div>
+
+          <form id="registration-form" class="p-6 sm:p-10 space-y-5" novalidate>
+            <input type="text" id="reg-honeypot" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;opacity:0;pointer-events:none;" aria-hidden="true" />
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label for="reg-name" class="block text-xs font-black uppercase tracking-wider text-slate-700 dark:text-kof-amber mb-2" data-i18n="regNameLabel">الاسم الكامل</label>
+                <input id="reg-name" type="text" required maxlength="80" autocomplete="name" class="w-full px-4 py-3 border-2 border-slate-300 dark:border-kof-border bg-slate-50 dark:bg-[#07090F] text-slate-900 dark:text-white focus:border-kof-red focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-kof-amber transition" data-i18n-placeholder="regNamePh" placeholder="مثال: أمين بنعلي" />
+              </div>
+              <div>
+                <label for="reg-age" class="block text-xs font-black uppercase tracking-wider text-slate-700 dark:text-kof-amber mb-2" data-i18n="regAgeLabel">العمر</label>
+                <input id="reg-age" type="number" min="4" max="80" required class="w-full px-4 py-3 border-2 border-slate-300 dark:border-kof-border bg-slate-50 dark:bg-[#07090F] text-slate-900 dark:text-white focus:border-kof-red focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-kof-amber transition" data-i18n-placeholder="regAgePh" placeholder="مثال: 14" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label for="reg-phone" class="block text-xs font-black uppercase tracking-wider text-slate-700 dark:text-kof-amber mb-2" data-i18n="regPhoneLabel">رقم الهاتف / واتساب</label>
+                <input id="reg-phone" type="tel" required maxlength="20" autocomplete="tel" class="w-full px-4 py-3 border-2 border-slate-300 dark:border-kof-border bg-slate-50 dark:bg-[#07090F] text-slate-900 dark:text-white focus:border-kof-red focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-kof-amber transition" data-i18n-placeholder="regPhonePh" placeholder="+212 6XX XXX XXX" dir="ltr" />
+              </div>
+              <div>
+                <label for="reg-category" class="block text-xs font-black uppercase tracking-wider text-slate-700 dark:text-kof-amber mb-2" data-i18n="regCatLabel">الفئة العمرية</label>
+                <select id="reg-category" class="w-full px-4 py-3 border-2 border-slate-300 dark:border-kof-border bg-slate-50 dark:bg-[#07090F] text-slate-900 dark:text-white focus:border-kof-red focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-kof-amber transition">
+                  <option value="kids" data-i18n="catKids">الأطفال (5 - 10 سنوات)</option>
+                  <option value="juniors" data-i18n="catJuniors">الفتيان والشبان (11 - 17 سنة)</option>
+                  <option value="seniors" data-i18n="catSeniors">الكبار (18+ سنة)</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label for="reg-belt" class="block text-xs font-black uppercase tracking-wider text-slate-700 dark:text-kof-amber mb-2" data-i18n="regBeltLabel">المستوى الحالي / الحزام</label>
+              <select id="reg-belt" class="w-full px-4 py-3 border-2 border-slate-300 dark:border-kof-border bg-slate-50 dark:bg-[#07090F] text-slate-900 dark:text-white focus:border-kof-red focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-kof-amber transition">
+                <option value="beginner" data-i18n="beltBeginner">مبتدئ (بدون حزام)</option>
+                <option value="white" data-i18n="beltWhite">حزام أبيض</option>
+                <option value="yellow" data-i18n="beltYellow">حزام أصفر / أخضر</option>
+                <option value="blue" data-i18n="beltBlue">حزام أزرق / أحمر</option>
+                <option value="black" data-i18n="beltBlack">حزام أسود</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="reg-notes" class="block text-xs font-black uppercase tracking-wider text-slate-700 dark:text-kof-amber mb-2" data-i18n="regNotesLabel">ملاحظات إضافية (اختياري)</label>
+              <textarea id="reg-notes" rows="3" maxlength="400" class="w-full px-4 py-3 border-2 border-slate-300 dark:border-kof-border bg-slate-50 dark:bg-[#07090F] text-slate-900 dark:text-white focus:border-kof-red focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-kof-amber transition resize-none" data-i18n-placeholder="regNotesPh" placeholder="أوقاتك المفضلة أو أي استفسار..."></textarea>
+            </div>
+
+            <button type="submit" class="kof-btn-clip w-full py-4 px-6 bg-gradient-to-r from-kof-red to-kof-orange hover:from-[#C8102E] hover:to-[#D9480F] text-white font-black uppercase tracking-wider shadow-[0_0_20px_rgba(255,30,60,0.45)] flex items-center justify-center gap-2 transition">
+              <i data-lucide="send" class="w-5 h-5"></i>
+              <span data-i18n="regSubmit">إرسال طلب التسجيل</span>
+            </button>
+
+            <div id="reg-success-box" class="hidden border-2 border-emerald-500 bg-emerald-50 dark:bg-emerald-950/60 p-4 text-emerald-900 dark:text-emerald-200 text-sm font-bold space-y-3">
+              <div class="flex items-start gap-2.5">
+                <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-500 shrink-0 mt-0.5"></i>
+                <span id="reg-success-text"></span>
+              </div>
+              <a id="reg-wa-direct-btn" href="#" target="_blank" rel="noopener noreferrer" class="kof-btn-clip inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-black transition">
+                <i data-lucide="message-circle" class="w-4 h-4"></i>
+                <span data-i18n="regSendWaBtn">إرسال الطلب عبر WhatsApp الآن</span>
+              </a>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== REVIEWS & STAR RATINGS ===================== -->
+    <section id="reviews" class="py-16 md:py-24 px-4 sm:px-6 lg:px-8">
+      <div class="kof-wrap max-w-7xl mx-auto">
+        <div class="mb-10">
+          <p class="text-xs font-bold uppercase tracking-[0.18em] text-kof-red mb-1.5" data-i18n="revKicker">آراء المتدربين</p>
+          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 dark:text-white tracking-tight" data-i18n="revTitle">التقييمات والتعليقات</h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div class="lg:col-span-5 fighter-frame bg-white dark:bg-kof-panel border border-slate-300 dark:border-kof-border p-6 sm:p-8 shadow-xl">
+            <div class="flex items-center justify-between pb-5 mb-5 border-b border-slate-200 dark:border-kof-border">
+              <div>
+                <p class="text-5xl font-black text-kof-amber arcade-font" id="avg-rating-display">5.0</p>
+                <div class="flex items-center gap-1 mt-1" id="avg-stars-display"></div>
+              </div>
+              <div class="text-end">
+                <p class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-300" data-i18n="revCountLabel">إجمالي التقييمات</p>
+                <p class="text-3xl font-black text-kof-red arcade-font" id="review-count-display">0</p>
+              </div>
+            </div>
+
+            <form id="review-form" class="space-y-4">
+              <input type="text" id="rev-honeypot" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;opacity:0;pointer-events:none;" aria-hidden="true" />
+              <div>
+                <label class="block text-xs font-black uppercase tracking-wider text-slate-700 dark:text-kof-amber mb-2" data-i18n="revStarsLabel">تقييمك بالنجوم</label>
+                <div class="flex items-center gap-1.5" id="star-picker" role="radiogroup">
+                  <button type="button" data-star="1" class="star-btn p-1 text-kof-amber hover:scale-125 transition"><i data-lucide="star" class="w-7 h-7 fill-current"></i></button>
+                  <button type="button" data-star="2" class="star-btn p-1 text-kof-amber hover:scale-125 transition"><i data-lucide="star" class="w-7 h-7 fill-current"></i></button>
+                  <button type="button" data-star="3" class="star-btn p-1 text-kof-amber hover:scale-125 transition"><i data-lucide="star" class="w-7 h-7 fill-current"></i></button>
+                  <button type="button" data-star="4" class="star-btn p-1 text-kof-amber hover:scale-125 transition"><i data-lucide="star" class="w-7 h-7 fill-current"></i></button>
+                  <button type="button" data-star="5" class="star-btn p-1 text-kof-amber hover:scale-125 transition"><i data-lucide="star" class="w-7 h-7 fill-current"></i></button>
+                </div>
+              </div>
+
+              <div>
+                <label for="rev-name" class="block text-xs font-black uppercase tracking-wider text-slate-700 dark:text-kof-amber mb-2" data-i18n="revNameLabel">الاسم</label>
+                <input id="rev-name" type="text" required maxlength="60" autocomplete="name" class="w-full px-4 py-2.5 border-2 border-slate-300 dark:border-kof-border bg-slate-50 dark:bg-[#07090F] text-slate-900 dark:text-white focus:border-kof-red focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-kof-amber transition" data-i18n-placeholder="revNamePh" placeholder="اسمك الكريم" />
+              </div>
+
+              <div>
+                <label for="rev-comment" class="block text-xs font-black uppercase tracking-wider text-slate-700 dark:text-kof-amber mb-2" data-i18n="revCommentLabel">تعليقك</label>
+                <textarea id="rev-comment" rows="3" required maxlength="400" class="w-full px-4 py-2.5 border-2 border-slate-300 dark:border-kof-border bg-slate-50 dark:bg-[#07090F] text-slate-900 dark:text-white focus:border-kof-red focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-kof-amber transition resize-none" data-i18n-placeholder="revCommentPh" placeholder="اكتب رأيك حول القاعة والمدربين..."></textarea>
+              </div>
+
+              <button type="submit" class="kof-btn-clip w-full py-3 bg-slate-900 dark:bg-kof-red hover:from-[#C8102E] hover:to-[#D9480F] text-white font-black uppercase tracking-wider transition flex items-center justify-center gap-2">
+                <i data-lucide="message-square-plus" class="w-4 h-4"></i>
+                <span data-i18n="revSubmit">نشر التعليق</span>
+              </button>
+            </form>
+          </div>
+
+          <div class="lg:col-span-7 space-y-4" id="reviews-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== LOCATION & SOCIAL ===================== -->
+    <section id="location" class="py-16 md:py-24 px-4 sm:px-6 lg:px-8 bg-slate-200/60 dark:bg-[#0B0E17] border-t border-slate-300 dark:border-kof-border">
+      <div class="kof-wrap max-w-7xl mx-auto">
+        <div class="mb-10">
+          <p class="text-xs font-bold uppercase tracking-[0.18em] text-kof-red mb-1.5" data-i18n="locKicker">تواصل معنا وزورنا</p>
+          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 dark:text-white tracking-tight" data-i18n="locTitle">موقع القاعة والتواصل المباشر</h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          <div class="lg:col-span-8 fighter-frame overflow-hidden border-2 border-slate-300 dark:border-kof-border bg-white dark:bg-kof-panel flex flex-col">
+            <div class="relative w-full h-80 sm:h-96 lg:h-full min-h-[340px]">
+              <iframe
+                id="gym-map-iframe"
+                title="Fatine Taekwondo Location"
+                src="https://www.google.com/maps?q=VC7G%2BQ76,+Oued+Zem,+Morocco&output=embed"
+                class="w-full h-full border-0"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                allowfullscreen>
+              </iframe>
+            </div>
+            <div class="px-5 py-4 flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 dark:border-kof-border">
+              <div class="flex items-center gap-2 text-sm font-bold">
+                <i data-lucide="map-pin" class="w-4 h-4 text-kof-red shrink-0"></i>
+                <span data-i18n="mapPlaceholderNote">جمعية فاتين للتايكواندو، وادي زم (VC7G+Q76)</span>
+              </div>
+              <a id="open-maps-link" href="https://maps.app.goo.gl/7Yk34gYkjDLJyt4S7" target="_blank" rel="noopener noreferrer" class="text-xs font-black uppercase tracking-wider text-kof-red hover:underline inline-flex items-center gap-1.5">
+                <span data-i18n="openInMaps">فتح في الخريطة</span>
+                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-4 flex flex-col gap-5">
+            <a id="whatsapp-link" href="https://wa.me/212672174719" target="_blank" rel="noopener noreferrer" class="reveal-item fighter-frame flex-1 bg-gradient-to-br from-[#16A34A] to-[#065F46] hover:brightness-110 p-7 text-white flex flex-col justify-between shadow-xl transition transform hover:-translate-y-1">
+              <div>
+                <div class="w-12 h-12 bg-white/20 flex items-center justify-center mb-5 kof-skew">
+                  <svg class="w-7 h-7 fill-current kof-unskew" viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.42 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.93-4.37-.14-.19-1.18-1.57-1.18-2.99 0-1.42.75-2.12 1.01-2.41.26-.29.58-.36.77-.36.19 0 .38 0 .55.01.18.01.41-.07.64.49.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.12.59.17.29.75 1.24 1.61 2.01 1.11.99 2.04 1.3 2.33 1.44.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.38-.24.65-.14.26.1 1.68.79 1.97.94.29.14.48.22.55.34.07.12.07.68-.17 1.36z"/></svg>
+                </div>
+                <h3 class="text-2xl font-black mb-2" data-i18n="waTitle">WhatsApp مباشر</h3>
+                <p class="text-emerald-50/90 text-sm" data-i18n="waSub">اضغط هنا لإرسال رسالة مباشرة إلينا للاستفسار عن الأوقات أو التسجيل.</p>
+                <p class="mt-2 font-black tracking-wider arcade-font text-kof-amber" dir="ltr">0672 17 47 19</p>
+              </div>
+              <div class="mt-5 pt-4 border-t border-white/25 flex items-center justify-between text-xs font-black uppercase tracking-wider">
+                <span data-i18n="waCta">ابدأ المحادثة</span>
+                <i data-lucide="arrow-up-left" class="w-4 h-4"></i>
+              </div>
+            </a>
+
+            <a id="facebook-link" href="https://www.facebook.com/share/1Rb3aHgFd6/" target="_blank" rel="noopener noreferrer" class="reveal-item fighter-frame flex-1 bg-gradient-to-br from-[#2563EB] to-[#1E3A8A] hover:brightness-110 p-7 text-white flex flex-col justify-between shadow-xl transition transform hover:-translate-y-1">
+              <div>
+                <div class="w-12 h-12 bg-white/20 flex items-center justify-center mb-5 kof-skew">
+                  <svg class="w-7 h-7 fill-current kof-unskew" viewBox="0 0 24 24"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/></svg>
+                </div>
+                <h3 class="text-2xl font-black mb-2" data-i18n="fbTitle">صفحة Facebook</h3>
+                <p class="text-blue-50/90 text-sm" data-i18n="fbSub">تابع آخر الأخبار والصور ومقاطع التدريب والبطولات على صفحتنا الرسمية.</p>
+              </div>
+              <div class="mt-5 pt-4 border-t border-white/25 flex items-center justify-between text-xs font-black uppercase tracking-wider">
+                <span data-i18n="fbCta">زيارة الصفحة</span>
+                <i data-lucide="arrow-up-left" class="w-4 h-4"></i>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="bg-[#07090F] text-slate-300 border-t-2 border-kof-red py-9 px-4 sm:px-6 lg:px-8">
+    <div class="kof-wrap max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-start">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full overflow-hidden ring-2 ring-kof-amber/60 bg-[#0B0F19]">
+          <img id="footer-logo-img" src="img/logo-dark.jpg" alt="Association Fatine Taekwondo" class="w-full h-full object-cover" />
+        </div>
+        <span class="font-black text-white text-sm" data-i18n="brandFull">جمعية فاتين للتايكواندو</span>
+      </div>
+      <p class="text-xs text-slate-400">
+        © <span id="year"></span> <span data-i18n="footerRights">جمعية فاتين للتايكواندو، وادي زم. جميع الحقوق محفوظة.</span>
+      </p>
+    </div>
+  </footer>
+
+  <!-- ===================== KOF FIGHTER SPOTLIGHT MODAL (CLICK ANY PHOTO) ===================== -->
+  <div id="fighter-modal" class="hidden fixed inset-0 z-[100] bg-black/85 backdrop-blur-md flex items-center justify-center p-4" role="dialog" aria-modal="true">
+    <div id="fighter-modal-card" class="modal-slam relative w-full max-w-3xl fighter-frame bg-[#0F131E] border-2 border-kof-amber shadow-[0_0_60px_rgba(255,30,60,0.5)] overflow-hidden grid grid-cols-1 md:grid-cols-12">
+      <button type="button" id="modal-close-btn" class="absolute top-3 end-3 z-20 w-10 h-10 bg-kof-red hover:bg-kof-orange text-white flex items-center justify-center font-black transition shadow-lg" aria-label="Close">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <div class="md:col-span-6 relative bg-[#07090F] aspect-square md:aspect-auto min-h-[280px] overflow-hidden border-b md:border-b-0 md:border-e-2 border-kof-red">
+        <img id="modal-img" src="" alt="" class="w-full h-full object-cover" />
+        <div id="modal-name-placeholder" class="hidden w-full h-full bg-gradient-to-br from-slate-900 via-[#111827] to-[#1E1B2E] flex items-center justify-center p-8 text-center">
+          <span id="modal-name-placeholder-text" class="text-3xl sm:text-4xl font-black tracking-wider text-white uppercase arcade-font leading-tight drop-shadow-[0_4px_20px_rgba(255,30,60,0.55)]"></span>
+        </div>
+        <div class="absolute inset-0 bg-gradient-to-t from-[#07090F]/80 via-transparent to-transparent"></div>
+        <span id="modal-badge" class="absolute bottom-3 start-3 bg-kof-amber text-black px-3 py-1 text-xs font-black uppercase tracking-widest kof-skew"><span id="modal-badge-text" class="inline-block kof-unskew"></span></span>
+      </div>
+
+      <div class="md:col-span-6 p-6 sm:p-8 text-white flex flex-col justify-center">
+        <p class="text-[11px] font-black uppercase tracking-[0.25em] text-kof-cyan mb-1 arcade-font">PLAYER SELECTED</p>
+        <h3 id="modal-name" class="text-2xl sm:text-3xl font-black tracking-tight text-white mb-1"></h3>
+        <p id="modal-role" class="text-sm font-bold text-kof-amber mb-4"></p>
+        <p id="modal-desc" class="text-sm text-slate-300 leading-relaxed mb-6"></p>
+
+        <!-- Arcade Power Bars -->
+        <div class="space-y-3" id="modal-stats"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-container" class="fixed bottom-5 start-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <script>
+    const SITE_CONFIG = {
+      // 4. صورة الغلاف العريضة / الطويلة (اتركها فارغة "" لاستعمال الخلفية الحالية)
+      heroImage: "",
+
+      // 11. شعار وأيقونة الجمعية (الوضع النهاري والوضع الليلي)
+      logoLight: "img/logo-light.jpg",
+      logoDark: "img/logo-dark.jpg",
+      faviconUrl: "",
+
+      // 8. رابط خريطة Google Maps Embed (استبدله برابط التضمين الخاص بالقاعة)
+      mapEmbedUrl: "https://www.google.com/maps?q=VC7G%2BQ76,+Oued+Zem,+Morocco&output=embed",
+      mapExternalUrl: "https://maps.app.goo.gl/7Yk34gYkjDLJyt4S7",
+
+      // 9. روابط التواصل المباشر
+      facebookUrl: "https://www.facebook.com/share/1Rb3aHgFd6/",
+      whatsappNumber: "212672174719", // 0672174719
+
+      // 4b. المدربون (2) — يمكنك وضع رابط صورة لكل مدرب داخل photo
+      coaches: [
+        {
+          id: "coach-1",
+          photo: "img/coach-lkbir.jpg",
+          specialtyKey: "coach1Role",
+          nameKey: "coach1Name",
+          descKey: "coach1Desc",
+          badgeKey: "coach1Badge",
+          icon: "target"
+        },
+        {
+          id: "coach-2",
+          photo: "img/coach-ayoub.jpg",
+          specialtyKey: "coach2Role",
+          nameKey: "coach2Name",
+          descKey: "coach2Desc",
+          badgeKey: "coach2Badge",
+          icon: "swords"
+        }
+      ],
+
+      // 5. الأبطال (8) — استبدل photo و name و category لكل بطل لاحقاً
+      champions: [
+        { id: 1, photo: "", name: "WASSIM ASSAOUI", titleKey: "", catKey: "champCat2" },
+        { id: 2, photo: "img/champ-med-amine-assaoui.jpg", pos: "center 12%", name: "MED AMINE ASSAOUI", titleKey: "", catKey: "champCat2" },
+        { id: 3, photo: "img/champ-alae.jpg", pos: "center 72%", name: "ELASSAL ALAE", titleKey: "", catKey: "champCat2" },
+        { id: 4, photo: "img/champ-ayoub.jpg", pos: "center 18%", name: "AYOUB ELAYQINI", titleKey: "", catKey: "champCat2" },
+        { id: 5, photo: "img/champ-brahim.jpg", pos: "center 18%", name: "BRAHIM RAJI", titleKey: "", catKey: "champCat2" },
+        { id: 6, photo: "", name: "MED AMINE EL OUARGHI", titleKey: "", catKey: "champCat2" },
+        { id: 7, photo: "img/champ-abdsamad.jpg", pos: "center center", name: "ABDSAMAD ELASSAL", titleKey: "", catKey: "champCat2" },
+        { id: 8, photo: "img/champ-ait-elmouden.jpg", pos: "center 12%", name: "MED AMINE AIT-ELMOUDEN", titleKey: "", catKey: "champCat2" }
+      ],
+
+      // معرض الصور (Coverflow) — أضف أي صورة جديدة هنا لاحقاً!
+      gallery: [
+        { src: "img/gallery-coaching-1.jpg", pos: "center 20%", alt: "Coaching during championship" },
+        { src: "img/gallery-coaching-2.jpg", pos: "center 18%", alt: "Gear check & coaching" },
+        { src: "img/gallery-podium-1.jpg", pos: "center 20%", alt: "Podium medal and certificate" },
+        { src: "img/champ-ayoub.jpg", pos: "center 18%", alt: "AYOUB ELAYQINI medal" },
+        { src: "img/champ-brahim.jpg", pos: "center 18%", alt: "BRAHIM RAJI competition" },
+        { src: "img/champ-abdsamad.jpg", pos: "center center", alt: "ABDSAMAD ELASSAL match" },
+        { src: "img/champ-ait-elmouden.jpg", pos: "center 12%", alt: "MED AMINE AIT-ELMOUDEN" },
+        { src: "img/champ-med-amine-assaoui.jpg", pos: "center 12%", alt: "MED AMINE ASSAOUI" },
+        { src: "img/coach-ayoub.jpg", pos: "center 18%", alt: "AYOUB ELAYQINI portrait" },
+        { src: "img/gallery-emblem-light.jpg", pos: "center center", alt: "Association Fatine Taekwondo Emblem" },
+        { src: "img/gallery-kick-1.jpg", pos: "center center", alt: "Flying Taekwondo kick match" },
+        { src: "img/gallery-kick-2.jpg", pos: "center center", alt: "Championship jump kick action" },
+        { src: "img/gallery-coach-guidance.jpg", pos: "center 20%", alt: "Coach guidance before fight" },
+        { src: "img/gallery-ceremony-1.jpg", pos: "center 20%", alt: "Champions podium ceremony" },
+        { src: "img/gallery-ceremony-2.jpg", pos: "center 20%", alt: "Awards & certificates celebration" },
+        { src: "img/gallery-blackbelt.jpg", pos: "center 18%", alt: "Black belt champion portrait" },
+        { src: "img/gallery-team-spirit.jpg", pos: "center 18%", alt: "Team spirit at the gym" },
+        { src: "img/gallery-fighters-group.jpg", pos: "center 18%", alt: "Association Fatine fighters group" },
+        { src: "img/gallery-team-victory.jpg", pos: "center 20%", alt: "Full team podium victory" },
+        { src: "img/gallery-emblem-dark.jpg", pos: "center center", alt: "Association Fatine Dark Emblem" }
+      ]
+    };
+
+    const TRANSLATIONS = {
+      ar: {
+        pageTitle: "جمعية فاتين للتايكواندو",
+        reloadTitle: "إعادة تحميل الصفحة من البداية",
+        brandName: "فاتين",
+        brandSub: "تايكواندو",
+        brandFull: "جمعية فاتين للتايكواندو",
+        navHome: "الرئيسية",
+        navCoaches: "المدربون",
+        navChampions: "الأبطال",
+        navRegister: "التسجيل",
+        navReviews: "التقييمات",
+        navLocation: "الموقع",
+        navReload: "تحديث",
+        heroBadge: "الموقع الرسمي • جمعية رياضية للتايكواندو",
+        heroTitle: 'جمعية <span class="text-brand-500">فاتين</span> للتايكواندو',
+        heroSubtitle: "تداريب التايكواندو بمدينة وادي زم (VC7G+Q76) للأطفال والشباب والكبار، تحت إشراف الأستاذ LKBIR ELAYQINI والمدرب AYOUB ELAYQINI.",
+        heroCtaPrimary: "سجّل الآن",
+        heroCtaSecondary: "تعرّف على المدربين",
+        heroSlotHint: "مساحة جاهزة لصورة الغلاف الخاصة بالجمعية",
+        statCoaches: "مدربين مؤهلين",
+        statChampions: "أبطال متميزين",
+        statRating: "تقييم الأعضاء",
+        statLangs: "لغات معتمدة",
+        quoteText: "«لا تنتظر حتى تصبح قوياً لتبدأ… ابدأ اليوم، فكل ضربةٍ وتمرينٍ وانحناءة احترام تصنع منك بطلاً داخل البساط وخارجه. في جمعية فاتين، الخطوة الأولى هي بداية المجد.»",
+        quoteAuthor: "جمعية فاتين للتايكواندو",
+        coachesKicker: "الطاقم التقني",
+        coachesTitle: "مدربو جمعية فاتين",
+        coachesSub: "إشراف احترافي يجمع بين التوجيه الذهني والبدني والتأطير التقني الدقيق.",
+        coach1Name: "LKBIR ELAYQINI",
+        coach1Role: "كوتشينغ وتأطير رياضي",
+        coach1Badge: "Coaching",
+        coach1Desc: "أستاذ حزام أسود وقدوة في الأخلاق والانضباط، يكرّس خبرته الطويلة في الكوتشينغ والتأطير الرياضي لصقل شخصية الأبطال وبناء الثقة والروح القتالية داخل البساط وخارجه.",
+        coach2Name: "AYOUB ELAYQINI",
+        coach2Role: "تقني + كوتشينغ",
+        coach2Badge: "Technical & Coaching",
+        coach2Desc: "بطل ومدرب حزام أسود يجمع بين الإتقان التقني العالي في فنون التايكواندو والمنافسات (Kyorugi & Poomsae) والتأطير الرياضي الحديث لصناعة جيل جديد من الأبطال.",
+        photoSoon: "مكان الصورة (قريباً)",
+        championsKicker: "لوحة الشرف",
+        championsTitle: "أبطال جمعية فاتين",
+        championsSub: "8 أبطال يرفعون راية الجمعية عالياً في مختلف البطولات والمنافسات.",
+        champLabel: "البطل رقم",
+        champNameSoon: "سيُضاف الاسم قريباً",
+        champ1Rank: "بطل ذهبي",
+        champ2Rank: "بطل متألق",
+        champ3Rank: "بطل فضي",
+        champ4Rank: "بطل متميز",
+        champ5Rank: "بطل برونزي",
+        champ6Rank: "بطل صاعد",
+        champ7Rank: "بطل جهوي",
+        champ8Rank: "بطل وطني",
+        champCat1: "فئة الشبان",
+        champCat2: "فئة الكبار",
+        champCat3: "فئة الفتيان",
+        regKicker: "انضم إلينا",
+        regTitle: "استمارة التسجيل في الجمعية",
+        regSub: "املأ البيانات التالية وسنتواصل معك لتأكيد التسجيل وموعد أول حصة تدريبية.",
+        regNameLabel: "الاسم الكامل",
+        regNamePh: "مثال: أمين بنعلي",
+        regAgeLabel: "العمر",
+        regAgePh: "مثال: 14",
+        regPhoneLabel: "رقم الهاتف / واتساب",
+        regPhonePh: "+212 6XX XXX XXX",
+        regCatLabel: "الفئة العمرية",
+        catKids: "الأطفال (5 - 10 سنوات)",
+        catJuniors: "الفتيان والشبان (11 - 17 سنة)",
+        catSeniors: "الكبار (18+ سنة)",
+        regBeltLabel: "المستوى الحالي / الحزام",
+        beltBeginner: "مبتدئ (بدون حزام)",
+        beltWhite: "حزام أبيض",
+        beltYellow: "حزام أصفر / أخضر",
+        beltBlue: "حزام أزرق / أحمر",
+        beltBlack: "حزام أسود",
+        regNotesLabel: "ملاحظات إضافية (اختياري)",
+        regNotesPh: "أوقاتك المفضلة أو أي استفسار...",
+        regSubmit: "إرسال طلب التسجيل",
+        regError: "يرجى ملء الاسم الكامل، العمر، ورقم الهاتف بشكل صحيح.",
+        regSuccess: "تم تجهيز طلب تسجيلك بنجاح يا {name}! سيتم فتح واتساب الآن لإرسال رسالتك المنظمة مباشرة إلى الإدارة.",
+        regSendWaBtn: "إرسال الطلب عبر WhatsApp الآن",
+        galKicker: "معرض الصور",
+        galTitle: "لحظات من القاعة والبطولات",
+        galSub: "اسحب يميناً أو يساراً أو اضغط على أي صورة جانبية لعرضها في المقدمة.",
+        revKicker: "آراء المتدربين",
+        revTitle: "التقييمات والتعليقات",
+        revSub: "شاركنا رأيك وتقييمك لجمعية فاتين وقاعة التدريب.",
+        revCountLabel: "إجمالي التقييمات",
+        revStarsLabel: "تقييمك بالنجوم",
+        revNameLabel: "الاسم",
+        revNamePh: "اسمك الكريم",
+        revCommentLabel: "تعليقك",
+        revCommentPh: "اكتب رأيك حول القاعة والمدربين...",
+        revSubmit: "نشر التعليق",
+        revToast: "شكراً لك! تم نشر تعليقك وتقييمك بنجاح.",
+        locKicker: "تواصل معنا وزورنا",
+        locTitle: "موقع القاعة والتواصل المباشر",
+        locSub: "موقعنا على الخريطة وروابط التواصل الفوري عبر WhatsApp و Facebook.",
+        mapPlaceholderNote: "جمعية فاتين للتايكواندو، وادي زم (VC7G+Q76)",
+        openInMaps: "فتح في الخريطة",
+        waTitle: "WhatsApp مباشر",
+        waSub: "اضغط هنا لإرسال رسالة مباشرة إلينا للاستفسار عن الأوقات أو التسجيل.",
+        waCta: "ابدأ المحادثة",
+        fbTitle: "صفحة Facebook",
+        fbSub: "تابع آخر الأخبار والصور ومقاطع التدريب والبطولات على صفحتنا الرسمية.",
+        fbCta: "زيارة الصفحة",
+        footerRights: "جمعية فاتين للتايكواندو، وادي زم. جميع الحقوق محفوظة.",
+        reloadToast: "تم تحديث الصفحة والعودة إلى البداية",
+        waPrefill: "السلام عليكم، أرغب في الاستفسار والتسجيل في جمعية فاتين للتايكواندو.",
+        defaultRev1Name: "متدرب في الجمعية",
+        defaultRev1Text: "أجواء رائعة وانضباط كبير، والمدربون يهتمون بكل التفاصيل التقنية والأخلاقية.",
+        defaultRev2Name: "ولي أمر",
+        defaultRev2Text: "لاحظت تطوراً واضحاً في ثقة ابني بنفسه ولياقته البدنية منذ انضمامه لجمعية فاتين."
+      },
+      en: {
+        pageTitle: "Fatine Taekwondo Association",
+        reloadTitle: "Reload page from the top",
+        brandName: "Fatine",
+        brandSub: "Taekwondo",
+        brandFull: "Fatine Taekwondo Association",
+        navHome: "Home",
+        navCoaches: "Coaches",
+        navChampions: "Champions",
+        navRegister: "Register",
+        navReviews: "Reviews",
+        navLocation: "Location",
+        navReload: "Reload",
+        heroBadge: "Official Website • Taekwondo Sports Association",
+        heroTitle: '<span class="text-brand-500">Fatin</span> Taekwondo Association',
+        heroSubtitle: "Taekwondo training in Oued Zem (VC7G+Q76) for kids, juniors, and seniors led by LKBIR ELAYQINI and AYOUB ELAYQINI.",
+        heroCtaPrimary: "Register Now",
+        heroCtaSecondary: "Meet Our Coaches",
+        heroSlotHint: "Dedicated space for the association's wide hero banner",
+        statCoaches: "Qualified Coaches",
+        statChampions: "Featured Champions",
+        statRating: "Member Rating",
+        statLangs: "Languages",
+        quoteText: "“Do not wait until you are strong to begin… start today. Every kick, drill, and bow of respect shapes a champion inside and outside the dojang. At Fatin, the first step is the beginning of greatness.”",
+        quoteAuthor: "Fatine Taekwondo Association",
+        coachesKicker: "Coaching Staff",
+        coachesTitle: "Our Coaches",
+        coachesSub: "Professional mentorship combining mental coaching with precise technical mastery.",
+        coach1Name: "LKBIR ELAYQINI",
+        coach1Role: "Sports Coaching & Mentorship",
+        coach1Badge: "Coaching",
+        coach1Desc: "A seasoned black-belt master and role model of respect and discipline, dedicating his experience in coaching and mentorship to shaping confident champions on and off the mat.",
+        coach2Name: "AYOUB ELAYQINI",
+        coach2Role: "Technical & Coaching",
+        coach2Badge: "Technical & Coaching",
+        coach2Desc: "A champion and black-belt coach combining high-level technical mastery (Kyorugi & Poomsae) with modern athletic coaching to develop the next generation of fighters.",
+        photoSoon: "Photo slot (coming soon)",
+        championsKicker: "Hall of Honor",
+        championsTitle: "Fatine Champions",
+        championsSub: "8 dedicated athletes representing the association across championships and competitions.",
+        champLabel: "Champion #",
+        champNameSoon: "Name coming soon",
+        champ1Rank: "Gold Champion",
+        champ2Rank: "Top Athlete",
+        champ3Rank: "Silver Medalist",
+        champ4Rank: "Elite Fighter",
+        champ5Rank: "Bronze Medalist",
+        champ6Rank: "Rising Star",
+        champ7Rank: "Regional Champ",
+        champ8Rank: "National Champ",
+        champCat1: "Juniors",
+        champCat2: "Seniors",
+        champCat3: "Cadets",
+        regKicker: "Join Us",
+        regTitle: "Association Registration Form",
+        regSub: "Fill out your details and we will contact you to confirm your spot and first session.",
+        regNameLabel: "Full Name",
+        regNamePh: "e.g., Amine Benali",
+        regAgeLabel: "Age",
+        regAgePh: "e.g., 14",
+        regPhoneLabel: "Phone / WhatsApp",
+        regPhonePh: "+212 6XX XXX XXX",
+        regCatLabel: "Age Category",
+        catKids: "Kids (5 - 10 years)",
+        catJuniors: "Cadets & Juniors (11 - 17 years)",
+        catSeniors: "Seniors (18+ years)",
+        regBeltLabel: "Current Level / Belt",
+        beltBeginner: "Beginner (No belt)",
+        beltWhite: "White Belt",
+        beltYellow: "Yellow / Green Belt",
+        beltBlue: "Blue / Red Belt",
+        beltBlack: "Black Belt",
+        regNotesLabel: "Additional Notes (optional)",
+        regNotesPh: "Preferred schedule or questions...",
+        regSubmit: "Submit Registration",
+        regError: "Please enter a valid full name, age, and phone number.",
+        regSuccess: "Thank you, {name}! Your registration message is ready. WhatsApp will open now to send it directly to us.",
+        regSendWaBtn: "Send via WhatsApp Now",
+        galKicker: "Photo Gallery",
+        galTitle: "Moments from the Dojang & Tournaments",
+        galSub: "Swipe left or right, or tap any blurred side photo to bring it forward.",
+        revKicker: "Member Feedback",
+        revTitle: "Ratings & Reviews",
+        revSub: "Share your experience and rate Fatin Taekwondo dojang.",
+        revCountLabel: "Total Reviews",
+        revStarsLabel: "Your Star Rating",
+        revNameLabel: "Name",
+        revNamePh: "Your name",
+        revCommentLabel: "Comment",
+        revCommentPh: "Share your thoughts about the gym and coaches...",
+        revSubmit: "Post Review",
+        revToast: "Thank you! Your review and rating have been posted.",
+        locKicker: "Visit & Contact",
+        locTitle: "Location & Direct Contact",
+        locSub: "Find us on the map and reach us instantly on WhatsApp or Facebook.",
+        mapPlaceholderNote: "Fatine Taekwondo Association, Oued Zem (VC7G+Q76)",
+        openInMaps: "Open in Maps",
+        waTitle: "Direct WhatsApp",
+        waSub: "Tap here to send us a direct message about schedules or registration.",
+        waCta: "Start Chat",
+        fbTitle: "Facebook Page",
+        fbSub: "Follow our latest news, photos, training clips, and tournaments.",
+        fbCta: "Visit Page",
+        footerRights: "Fatine Taekwondo Association, Oued Zem. All rights reserved.",
+        reloadToast: "Page refreshed to the top",
+        waPrefill: "Hello, I would like to inquire and register at Fatine Taekwondo Association.",
+        defaultRev1Name: "Academy Member",
+        defaultRev1Text: "Great atmosphere and strong discipline. The coaches care about every technical and moral detail.",
+        defaultRev2Name: "Parent",
+        defaultRev2Text: "I've seen clear growth in my child's confidence and fitness since joining Fatin."
+      },
+      fr: {
+        pageTitle: "Association Fatine Taekwondo",
+        reloadTitle: "Recharger la page depuis le début",
+        brandName: "Fatine",
+        brandSub: "Taekwondo",
+        brandFull: "Association Fatine Taekwondo",
+        navHome: "Accueil",
+        navCoaches: "Entraîneurs",
+        navChampions: "Champions",
+        navRegister: "Inscription",
+        navReviews: "Avis",
+        navLocation: "Localisation",
+        navReload: "Actualiser",
+        heroBadge: "Site Officiel • Association Sportive de Taekwondo",
+        heroTitle: 'Association <span class="text-brand-500">Fatin</span> Taekwondo',
+        heroSubtitle: "Entraînements de Taekwondo à Oued Zem (VC7G+Q76) pour enfants, jeunes et seniors encadrés par LKBIR ELAYQINI et AYOUB ELAYQINI.",
+        heroCtaPrimary: "S'inscrire",
+        heroCtaSecondary: "Voir les entraîneurs",
+        heroSlotHint: "Espace réservé à la grande bannière photo de l'association",
+        statCoaches: "Entraîneurs qualifiés",
+        statChampions: "Champions à l'honneur",
+        statRating: "Note des membres",
+        statLangs: "Langues disponibles",
+        quoteText: "« N'attends pas d'être fort pour commencer… commence aujourd'hui. Chaque coup de pied, exercice et salut de respect forge un champion sur et hors du tatami. Chez Fatin, le premier pas est le début de la grandeur. »",
+        quoteAuthor: "Association Fatine Taekwondo",
+        coachesKicker: "Staff Technique",
+        coachesTitle: "Nos Entraîneurs",
+        coachesSub: "Un encadrement professionnel alliant coaching mental et maîtrise technique.",
+        coach1Name: "LKBIR ELAYQINI",
+        coach1Role: "Coaching et encadrement sportif",
+        coach1Badge: "Coaching",
+        coach1Desc: "Maître ceinture noire et modèle de respect et de discipline, il met sa longue expérience en coaching et encadrement sportif au service de la formation de champions confiants sur et hors du tatami.",
+        coach2Name: "AYOUB ELAYQINI",
+        coach2Role: "Technique + Coaching",
+        coach2Badge: "Technique & Coaching",
+        coach2Desc: "Champion et entraîneur ceinture noire alliant haute maîtrise technique (Kyorugi & Poomsae) et coaching sportif moderne pour former la nouvelle génération de champions.",
+        photoSoon: "Emplacement photo (bientôt)",
+        championsKicker: "Tableau d'Honneur",
+        championsTitle: "Champions de Fatine",
+        championsSub: "8 athlètes qui portent fièrement les couleurs de l'association en compétition.",
+        champLabel: "Champion n°",
+        champNameSoon: "Nom à venir",
+        champ1Rank: "Champion Or",
+        champ2Rank: "Athlète Élite",
+        champ3Rank: "Médaille Argent",
+        champ4Rank: "Combattant",
+        champ5Rank: "Médaille Bronze",
+        champ6Rank: "Étoile Montante",
+        champ7Rank: "Champion Régional",
+        champ8Rank: "Champion National",
+        champCat1: "Juniors",
+        champCat2: "Seniors",
+        champCat3: "Cadets",
+        regKicker: "Rejoignez-nous",
+        regTitle: "Formulaire d'Inscription",
+        regSub: "Remplissez vos informations et nous vous contacterons pour confirmer votre première séance.",
+        regNameLabel: "Nom complet",
+        regNamePh: "Ex : Amine Benali",
+        regAgeLabel: "Âge",
+        regAgePh: "Ex : 14",
+        regPhoneLabel: "Téléphone / WhatsApp",
+        regPhonePh: "+212 6XX XXX XXX",
+        regCatLabel: "Catégorie d'âge",
+        catKids: "Enfants (5 - 10 ans)",
+        catJuniors: "Cadets & Juniors (11 - 17 ans)",
+        catSeniors: "Seniors (18+ ans)",
+        regBeltLabel: "Niveau actuel / Ceinture",
+        beltBeginner: "Débutant (sans ceinture)",
+        beltWhite: "Ceinture blanche",
+        beltYellow: "Ceinture jaune / verte",
+        beltBlue: "Ceinture bleue / rouge",
+        beltBlack: "Ceinture noire",
+        regNotesLabel: "Notes supplémentaires (optionnel)",
+        regNotesPh: "Horaires préférés ou questions...",
+        regSubmit: "Envoyer l'inscription",
+        regError: "Veuillez renseigner un nom complet, un âge et un numéro valides.",
+        regSuccess: "Merci {name} ! Votre message d'inscription est prêt. WhatsApp va s'ouvrir pour l'envoyer directement.",
+        regSendWaBtn: "Envoyer sur WhatsApp",
+        galKicker: "Galerie Photos",
+        galTitle: "Moments du Club et des Tournois",
+        galSub: "Glissez à gauche ou à droite, ou cliquez sur une photo floutée pour l’afficher devant.",
+        revKicker: "Avis des Membres",
+        revTitle: "Notes et Commentaires",
+        revSub: "Partagez votre avis et notez la salle Fatin Taekwondo.",
+        revCountLabel: "Total des avis",
+        revStarsLabel: "Votre note en étoiles",
+        revNameLabel: "Nom",
+        revNamePh: "Votre nom",
+        revCommentLabel: "Commentaire",
+        revCommentPh: "Donnez votre avis sur la salle et les coachs...",
+        revSubmit: "Publier l'avis",
+        revToast: "Merci ! Votre avis et votre note ont été publiés.",
+        locKicker: "Visite & Contact",
+        locTitle: "Localisation et Contact Direct",
+        locSub: "Retrouvez-nous sur la carte et contactez-nous directement sur WhatsApp ou Facebook.",
+        mapPlaceholderNote: "Association Fatine Taekwondo, Oued Zem (VC7G+Q76)",
+        openInMaps: "Ouvrir dans Maps",
+        waTitle: "WhatsApp Direct",
+        waSub: "Cliquez ici pour nous envoyer un message direct sur les horaires ou l'inscription.",
+        waCta: "Discuter",
+        fbTitle: "Page Facebook",
+        fbSub: "Suivez nos actualités, photos, vidéos d'entraînement et tournois.",
+        fbCta: "Visiter la page",
+        footerRights: "Association Fatine Taekwondo, Oued Zem. Tous droits réservés.",
+        reloadToast: "Page actualisée depuis le début",
+        waPrefill: "Bonjour, je souhaite me renseigner et m'inscrire à l'association Fatin Taekwondo.",
+        defaultRev1Name: "Membre du club",
+        defaultRev1Text: "Super ambiance et grande discipline. Les entraîneurs sont attentifs à chaque détail.",
+        defaultRev2Name: "Parent d'élève",
+        defaultRev2Text: "J'ai vu une nette progression dans la confiance et la forme de mon enfant depuis son inscription."
+      },
+      es: {
+        pageTitle: "Asociación Fatine Taekwondo",
+        reloadTitle: "Recargar la página desde el inicio",
+        brandName: "Fatine",
+        brandSub: "Taekwondo",
+        brandFull: "Asociación Fatine Taekwondo",
+        navHome: "Inicio",
+        navCoaches: "Entrenadores",
+        navChampions: "Campeones",
+        navRegister: "Registro",
+        navReviews: "Reseñas",
+        navLocation: "Ubicación",
+        navReload: "Recargar",
+        heroBadge: "Sitio Oficial • Asociación Deportiva de Taekwondo",
+        heroTitle: 'Asociación <span class="text-brand-500">Fatin</span> Taekwondo',
+        heroSubtitle: "Clases de Taekwondo en Oued Zem (VC7G+Q76) para niños, jóvenes y adultos con LKBIR ELAYQINI y AYOUB ELAYQINI.",
+        heroCtaPrimary: "Inscríbete",
+        heroCtaSecondary: "Ver entrenadores",
+        heroSlotHint: "Espacio listo para la imagen principal de la asociación",
+        statCoaches: "Entrenadores",
+        statChampions: "Campeones",
+        statRating: "Valoración",
+        statLangs: "Idiomas",
+        quoteText: "«No esperes a ser fuerte para empezar… empieza hoy. Cada patada, práctica y saludo de respeto forja a un campeón dentro y fuera del tapiz. En Fatin, el primer paso es el comienzo de la grandeza.»",
+        quoteAuthor: "Asociación Fatine Taekwondo",
+        coachesKicker: "Cuerpo Técnico",
+        coachesTitle: "Nuestros Entrenadores",
+        coachesSub: "Dirección profesional que combina coaching mental y dominio técnico.",
+        coach1Name: "LKBIR ELAYQINI",
+        coach1Role: "Coaching y formación deportiva",
+        coach1Badge: "Coaching",
+        coach1Desc: "Maestro cinturón negro y referente de respeto y disciplina, dedica su amplia experiencia en coaching y formación deportiva a forjar campeones seguros dentro y fuera del tapiz.",
+        coach2Name: "AYOUB ELAYQINI",
+        coach2Role: "Técnico + Coaching",
+        coach2Badge: "Técnico & Coaching",
+        coach2Desc: "Campeón y entrenador cinturón negro que combina alto dominio técnico (Kyorugi & Poomsae) con coaching deportivo moderno para formar a la nueva generación de atletas.",
+        photoSoon: "Espacio de foto (próximamente)",
+        championsKicker: "Cuadro de Honor",
+        championsTitle: "Campeones de Fatine",
+        championsSub: "8 atletas que representan con orgullo a la asociación en torneos y campeonatos.",
+        champLabel: "Campeón #",
+        champNameSoon: "Nombre próximamente",
+        champ1Rank: "Campeón Oro",
+        champ2Rank: "Atleta Destacado",
+        champ3Rank: "Medalla Plata",
+        champ4Rank: "Competidor",
+        champ5Rank: "Medalla Bronce",
+        champ6Rank: "Promesa",
+        champ7Rank: "Campeón Regional",
+        champ8Rank: "Campeón Nacional",
+        champCat1: "Juvenil",
+        champCat2: "Senior",
+        champCat3: "Cadete",
+        regKicker: "Únete",
+        regTitle: "Formulario de Inscripción",
+        regSub: "Completa tus datos y nos pondremos en contacto para confirmar tu primera clase.",
+        regNameLabel: "Nombre completo",
+        regNamePh: "Ej.: Amine Benali",
+        regAgeLabel: "Edad",
+        regAgePh: "Ej.: 14",
+        regPhoneLabel: "Teléfono / WhatsApp",
+        regPhonePh: "+212 6XX XXX XXX",
+        regCatLabel: "Categoría",
+        catKids: "Niños (5 - 10 años)",
+        catJuniors: "Cadetes y Juveniles (11 - 17 años)",
+        catSeniors: "Adultos (18+ años)",
+        regBeltLabel: "Nivel actual / Cinturón",
+        beltBeginner: "Principiante (sin cinturón)",
+        beltWhite: "Cinturón blanco",
+        beltYellow: "Cinturón amarillo / verde",
+        beltBlue: "Cinturón azul / rojo",
+        beltBlack: "Cinturón negro",
+        regNotesLabel: "Notas adicionales (opcional)",
+        regNotesPh: "Horarios preferidos o dudas...",
+        regSubmit: "Enviar inscripción",
+        regError: "Por favor, introduce un nombre completo, edad y teléfono válidos.",
+        regSuccess: "¡Gracias, {name}! Tu mensaje de inscripción está listo. WhatsApp se abrirá ahora para enviarlo directamente.",
+        regSendWaBtn: "Enviar por WhatsApp ahora",
+        galKicker: "Galería de Fotos",
+        galTitle: "Momentos del Gimnasio y Torneos",
+        galSub: "Desliza a izquierda o derecha, o toca cualquier foto lateral para traerla al frente.",
+        revKicker: "Opiniones",
+        revTitle: "Valoraciones y Reseñas",
+        revSub: "Comparte tu experiencia y valora el gimnasio Fatin Taekwondo.",
+        revCountLabel: "Total de reseñas",
+        revStarsLabel: "Tu puntuación",
+        revNameLabel: "Nombre",
+        revNamePh: "Tu nombre",
+        revCommentLabel: "Comentario",
+        revCommentPh: "Escribe tu opinión sobre el gimnasio y entrenadores...",
+        revSubmit: "Publicar reseña",
+        revToast: "¡Gracias! Tu reseña y puntuación se han publicado.",
+        locKicker: "Visítanos",
+        locTitle: "Ubicación y Contacto Directo",
+        locSub: "Encuéntranos en el mapa y contáctanos directamente por WhatsApp o Facebook.",
+        mapPlaceholderNote: "Asociación Fatine Taekwondo, Oued Zem (VC7G+Q76)",
+        openInMaps: "Abrir en Maps",
+        waTitle: "WhatsApp Directo",
+        waSub: "Haz clic aquí para enviarnos un mensaje directo sobre horarios o inscripciones.",
+        waCta: "Iniciar chat",
+        fbTitle: "Página de Facebook",
+        fbSub: "Sigue nuestras noticias, fotos, entrenamientos y campeonatos.",
+        fbCta: "Visitar página",
+        footerRights: "Asociación Fatine Taekwondo, Oued Zem. Todos los derechos reservados.",
+        reloadToast: "Página actualizada desde el inicio",
+        waPrefill: "Hola, me gustaría obtener información e inscribirme en la Asociación Fatine Taekwondo.",
+        defaultRev1Name: "Miembro del club",
+        defaultRev1Text: "Excelente ambiente y gran disciplina. Los entrenadores cuidan cada detalle técnico.",
+        defaultRev2Name: "Padre de alumno",
+        defaultRev2Text: "He notado una gran mejora en la confianza y forma física de mi hijo desde que entró en Fatin."
+      }
+    };
+
+    
+    // Built-in SVG icon set (guaranteed 100% visible offline, mobile, and GitHub Pages!)
+    const INLINE_ICONS = {
+      "home": '<path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',
+      "shield": '<path d="M12 2l7 3v6c0 5-3.5 9.5-7 11-3.5-1.5-7-6-7-11V5l7-3z"/>',
+      "trophy": '<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3"/>',
+      "user-plus": '<path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><path d="M20 8v6M23 11h-6"/>',
+      "star": '<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>',
+      "map-pin": '<path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/>',
+      "rotate-ccw": '<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>',
+      "globe": '<circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>',
+      "chevron-down": '<path d="M6 9l6 6 6-6"/>',
+      "chevron-left": '<path d="M15 18l-6-6 6-6"/>',
+      "chevron-right": '<path d="M9 18l6-6-6-6"/>',
+      "moon": '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>',
+      "sun": '<circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>',
+      "menu": '<path d="M3 6h18M3 12h18M3 18h18"/>',
+      "x": '<path d="M18 6L6 18M6 6l12 12"/>',
+      "zap": '<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>',
+      "send": '<path d="M22 2L11 13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>',
+      "check-circle-2": '<circle cx="12" cy="12" r="10"/><path d="M9 12l2 2 4-4"/>',
+      "message-circle": '<path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>',
+      "message-square-plus": '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M12 7v6M9 10h6"/>',
+      "external-link": '<path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6M10 14L21 3"/>',
+      "arrow-up-left": '<path d="M17 17L7 7M7 17V7h10"/>',
+      "target": '<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>',
+      "swords": '<path d="M14.5 17.5L3 6V3h3l11.5 11.5M13 19l6-6M16 16l4 4M19 21l2-2M14.5 6.5L18 3h3v3l-3.5 3.5M5 14l4 4M7 17l-3 3M3 19l2 2"/>'
+    };
+
+    function renderAllIcons() {
+      document.querySelectorAll("i[data-lucide]").forEach((el) => {
+        const name = el.getAttribute("data-lucide");
+        const path = INLINE_ICONS[name];
+        if (!path) return;
+        const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+        svg.setAttribute("viewBox", "0 0 24 24");
+        svg.setAttribute("fill", "none");
+        svg.setAttribute("stroke", "currentColor");
+        svg.setAttribute("stroke-width", "2");
+        svg.setAttribute("stroke-linecap", "round");
+        svg.setAttribute("stroke-linejoin", "round");
+        svg.setAttribute("aria-hidden", "true");
+        const cls = el.getAttribute("class") || "w-4 h-4";
+        svg.setAttribute("class", cls);
+        if (el.id) svg.id = el.id;
+        svg.innerHTML = path;
+        el.replaceWith(svg);
+      });
+    }
+
+    function safeGet(key, fallback) {
+      try { const v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; } catch { return fallback; }
+    }
+    function safeSet(key, value) {
+      try { localStorage.setItem(key, JSON.stringify(value)); } catch {}
+    }
+
+    let currentLang = safeGet("fatin_lang", "ar");
+    if (!TRANSLATIONS[currentLang]) currentLang = "ar";
+
+    let selectedStars = 5;
+    let reviews = safeGet("fatin_reviews", null);
+    if (!Array.isArray(reviews) || reviews.length === 0) {
+      reviews = [
+        { id: "def-1", nameKey: "defaultRev1Name", textKey: "defaultRev1Text", rating: 5, date: "2026-10-12" },
+        { id: "def-2", nameKey: "defaultRev2Name", textKey: "defaultRev2Text", rating: 5, date: "2026-11-04" }
+      ];
+    }
+
+    function showToast(message, type = "info") {
+      const container = document.getElementById("toast-container");
+      const toast = document.createElement("div");
+      const colors = type === "success" ? "bg-emerald-600 text-white" : type === "error" ? "bg-kof-red text-white" : "bg-kof-amber text-black";
+      toast.className = `toast-enter pointer-events-auto px-4 py-3 shadow-2xl text-xs sm:text-sm font-black max-w-xs border-s-4 border-white ${colors}`;
+      toast.textContent = message;
+      container.appendChild(toast);
+      setTimeout(() => { toast.style.opacity = "0"; toast.style.transition = "opacity 0.25s"; setTimeout(() => toast.remove(), 260); }, 2800);
+    }
+
+    function updateThemeLogos(mode) {
+      const logoSrc = mode === "dark" ? SITE_CONFIG.logoDark : SITE_CONFIG.logoLight;
+      if (!logoSrc) return;
+      ["nav-logo-img", "footer-logo-img"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.src = logoSrc;
+      });
+      if (!SITE_CONFIG.heroImage) {
+        const heroEl = document.getElementById("hero-banner-img");
+        if (heroEl) heroEl.src = logoSrc;
+      }
+      const fav = document.getElementById("site-favicon");
+      if (fav && !SITE_CONFIG.faviconUrl) fav.href = logoSrc;
+    }
+
+    function applyTheme(mode) {
+      if (mode === "dark") document.documentElement.classList.add("dark");
+      else document.documentElement.classList.remove("dark");
+      updateThemeLogos(mode);
+      safeSet("fatin_theme", mode);
+    }
+
+    function applySiteConfig() {
+      document.getElementById("gym-map-iframe").src = SITE_CONFIG.mapEmbedUrl;
+      document.getElementById("open-maps-link").href = SITE_CONFIG.mapExternalUrl;
+      document.getElementById("facebook-link").href = SITE_CONFIG.facebookUrl;
+      updateWhatsAppLink();
+    }
+
+    function updateWhatsAppLink() {
+      const msg = encodeURIComponent(TRANSLATIONS[currentLang].waPrefill);
+      const num = SITE_CONFIG.whatsappNumber.replace(/\D/g, "");
+      document.getElementById("whatsapp-link").href = `https://wa.me/${num}?text=${msg}`;
+    }
+
+    // Scroll Reveal Observer (staggered step-by-step appearance)
+    let revealObserver = null;
+    function initScrollReveal() {
+      if (revealObserver) revealObserver.disconnect();
+      revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: "0px 0px -30px 0px" });
+
+      document.querySelectorAll(".reveal-item").forEach((el) => {
+        if (!el.classList.contains("is-visible")) {
+          revealObserver.observe(el);
+        }
+      });
+    }
+
+    // KOF Fighter Select Modal
+    function openFighterModal(data, cardEl) {
+      if (cardEl) {
+        cardEl.classList.remove("hit-flash");
+        void cardEl.offsetWidth;
+        cardEl.classList.add("hit-flash");
+      }
+
+      setTimeout(() => {
+        const img = document.getElementById("modal-img");
+        const ph = document.getElementById("modal-name-placeholder");
+        const phText = document.getElementById("modal-name-placeholder-text");
+        if (data.photo) {
+          img.src = data.photo;
+          img.alt = data.name;
+          img.style.objectPosition = data.pos || "center 20%";
+          img.classList.remove("hidden");
+          ph.classList.add("hidden");
+        } else {
+          img.classList.add("hidden");
+          phText.textContent = data.name;
+          ph.classList.remove("hidden");
+        }
+        document.getElementById("modal-name").textContent = data.name;
+        document.getElementById("modal-role").textContent = data.role;
+        document.getElementById("modal-desc").textContent = data.desc || "";
+        document.getElementById("modal-badge-text").textContent = data.badge;
+
+        const statsEl = document.getElementById("modal-stats");
+        statsEl.innerHTML = data.stats.map((s) => `
+          <div>
+            <div class="flex justify-between text-[11px] font-black uppercase tracking-wider mb-1">
+              <span class="text-slate-300">${s.label}</span>
+              <span class="text-kof-amber arcade-font">${s.val}%</span>
+            </div>
+            <div class="w-full h-2.5 bg-black/70 border border-kof-border overflow-hidden kof-skew">
+              <div class="stat-bar-anim h-full bg-gradient-to-r from-kof-red via-kof-orange to-kof-amber" style="width:${s.val}%"></div>
+            </div>
+          </div>
+        `).join("");
+
+        const modal = document.getElementById("fighter-modal");
+        const card = document.getElementById("fighter-modal-card");
+        card.classList.remove("modal-slam");
+        void card.offsetWidth;
+        card.classList.add("modal-slam");
+        modal.classList.remove("hidden");
+        document.documentElement.style.overflow = "hidden";
+        document.body.style.overflow = "hidden";
+        renderAllIcons();
+      }, 160);
+    }
+
+    function closeFighterModal() {
+      document.getElementById("fighter-modal").classList.add("hidden");
+      document.documentElement.style.overflow = "";
+      document.body.style.overflow = "";
+    }
+
+    document.getElementById("modal-close-btn").addEventListener("click", closeFighterModal);
+    document.getElementById("fighter-modal").addEventListener("click", (e) => {
+      if (e.target.id === "fighter-modal") closeFighterModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeFighterModal();
+    });
+
+    function renderCoaches() {
+      const t = TRANSLATIONS[currentLang];
+      const grid = document.getElementById("coaches-grid");
+      grid.innerHTML = SITE_CONFIG.coaches.map((coach, idx) => {
+        const imageBlock = coach.photo
+          ? `<img src="${coach.photo}" alt="${t[coach.nameKey]}" class="w-full h-full object-cover object-[50%_22%] transition-transform duration-500 group-hover:scale-105" />`
+          : `<div class="w-full h-full bg-slate-200 dark:bg-[#07090F] flex flex-col items-center justify-center p-6 text-center"><i data-lucide="${coach.icon}" class="w-10 h-10 text-kof-red mb-2"></i><span class="text-xs font-bold">${t.photoSoon}</span></div>`;
+        return `
+          <article class="reveal-item fighter-card fighter-frame group bg-white dark:bg-kof-panel border-2 border-slate-300 dark:border-kof-border hover:border-kof-red flex flex-col shadow-xl" style="transition-delay:${idx * 140}ms" data-coach-idx="${idx}">
+            <div class="relative aspect-[4/3] w-full overflow-hidden border-b-2 border-kof-red">
+              ${imageBlock}
+              <span class="absolute top-3 start-3 bg-kof-red text-white px-3 py-1 text-xs font-black uppercase tracking-wider kof-skew shadow-lg"><span class="inline-block kof-unskew">${t[coach.badgeKey]}</span></span>
+              <span class="absolute bottom-3 end-3 bg-black/80 text-kof-amber border border-kof-amber/60 px-2.5 py-0.5 text-[10px] font-black uppercase tracking-widest opacity-0 group-hover:opacity-100 transition arcade-font">VIEW</span>
+            </div>
+            <div class="p-6 sm:p-7 flex-1">
+              <h3 class="text-2xl font-black text-slate-900 dark:text-white tracking-tight mb-1">${t[coach.nameKey]}</h3>
+              <p class="text-xs font-black uppercase tracking-wider text-kof-red mb-3">${t[coach.specialtyKey]}</p>
+              <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${t[coach.descKey]}</p>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      grid.querySelectorAll("[data-coach-idx]").forEach((card) => {
+        card.addEventListener("click", () => {
+          const c = SITE_CONFIG.coaches[Number(card.dataset.coachIdx)];
+          openFighterModal({
+            photo: c.photo,
+            pos: "center 22%",
+            name: t[c.nameKey],
+            role: t[c.specialtyKey],
+            desc: t[c.descKey],
+            badge: t[c.badgeKey],
+            stats: [
+              { label: "COACHING", val: 98 },
+              { label: "DISCIPLINE", val: 100 },
+              { label: "EXPERIENCE", val: 95 }
+            ]
+          }, card);
+        });
+      });
+    }
+
+    function renderChampions() {
+      const t = TRANSLATIONS[currentLang];
+      const grid = document.getElementById("champions-grid");
+      grid.innerHTML = SITE_CONFIG.champions.map((champ, idx) => {
+        const displayName = champ.name || t.champNameSoon;
+        const imageBlock = champ.photo
+          ? `<img src="${champ.photo}" alt="${displayName}" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" style="object-position: ${champ.pos || 'center top'};" />`
+          : `<div class="w-full h-full bg-gradient-to-br from-slate-900 via-[#111827] to-[#1E1B2E] flex items-center justify-center p-5 text-center transition-transform duration-500 group-hover:scale-105"><span class="text-lg sm:text-xl font-black tracking-wide text-white uppercase leading-snug arcade-font drop-shadow-[0_2px_10px_rgba(255,30,60,0.45)]">${displayName}</span></div>`;
+        return `
+          <article class="reveal-item fighter-card fighter-frame group bg-white dark:bg-kof-panel border-2 border-slate-300 dark:border-kof-border hover:border-kof-amber flex flex-col shadow-lg" style="transition-delay:${(idx % 4) * 110}ms" data-champ-idx="${idx}">
+            <div class="relative aspect-square w-full overflow-hidden border-b-2 border-kof-amber/70">
+              ${imageBlock}
+              <span class="absolute bottom-2 end-2 bg-kof-red text-white px-2 py-0.5 text-[10px] font-black uppercase tracking-widest opacity-0 group-hover:opacity-100 transition arcade-font kof-skew"><span class="inline-block kof-unskew">SELECT</span></span>
+            </div>
+            <div class="p-4 text-center">
+              <h3 class="text-sm sm:text-base font-black text-slate-900 dark:text-white truncate">${displayName}</h3>
+              <p class="text-xs font-bold text-kof-amber mt-0.5">${t[champ.catKey]}</p>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      grid.querySelectorAll("[data-champ-idx]").forEach((card) => {
+        card.addEventListener("click", () => {
+          const ch = SITE_CONFIG.champions[Number(card.dataset.champIdx)];
+          openFighterModal({
+            photo: ch.photo,
+            pos: ch.pos || "center 18%",
+            name: ch.name || t.champNameSoon,
+            role: t[ch.catKey],
+            desc: t.brandFull + " · Oued Zem",
+            badge: t[ch.catKey],
+            stats: [
+              { label: "SPIRIT", val: 96 },
+              { label: "SPEED", val: 92 },
+              { label: "TECHNIQUE", val: 94 }
+            ]
+          }, card);
+        });
+      });
+    }
+
+    function renderStarsHTML(count, sizeClass = "w-4 h-4") {
+      let html = "";
+      for (let i = 1; i <= 5; i++) {
+        const active = i <= Math.round(count);
+        html += `<i data-lucide="star" class="${sizeClass} ${active ? "text-kof-amber fill-kof-amber" : "text-slate-400 dark:text-slate-600"}"></i>`;
+      }
+      return html;
+    }
+
+    function updateStarPickerUI() {
+      document.querySelectorAll("#star-picker .star-btn").forEach((btn) => {
+        const val = Number(btn.dataset.star);
+        const icon = btn.querySelector("svg") || btn.querySelector("i");
+        if (val <= selectedStars) {
+          btn.classList.add("text-kof-amber");
+          btn.classList.remove("text-slate-400", "dark:text-slate-600");
+          if (icon) icon.classList.add("fill-current");
+        } else {
+          btn.classList.remove("text-kof-amber");
+          btn.classList.add("text-slate-400", "dark:text-slate-600");
+          if (icon) icon.classList.remove("fill-current");
+        }
+      });
+    }
+
+    // Security helpers: strict XSS escaping, text sanitization, and anti-spam cooldowns
+    function escapeHTML(str) {
+      const div = document.createElement("div");
+      div.textContent = String(str ?? "");
+      return div.innerHTML;
+    }
+
+    function sanitizeInput(str, maxLen = 200) {
+      return String(str ?? "").replace(/[<>\u0000-\u001F\u007F]/g, "").trim().slice(0, maxLen);
+    }
+
+    function isValidPhone(phone) {
+      return /^[+\d\s()\-]{8,20}$/.test(phone);
+    }
+
+    let lastRegSubmit = 0;
+    let lastRevSubmit = 0;
+
+    function renderReviews() {
+      const t = TRANSLATIONS[currentLang];
+      const list = document.getElementById("reviews-list");
+      const total = reviews.length;
+      const sum = reviews.reduce((acc, r) => acc + (Number(r.rating) || 0), 0);
+      const avg = total > 0 ? (sum / total).toFixed(1) : "5.0";
+
+      document.getElementById("avg-rating-display").textContent = avg;
+      document.getElementById("stat-avg-rating").textContent = avg;
+      document.getElementById("review-count-display").textContent = total;
+      document.getElementById("avg-stars-display").innerHTML = renderStarsHTML(Number(avg), "w-5 h-5");
+
+      list.innerHTML = reviews.map((rev, idx) => {
+        const author = rev.nameKey ? t[rev.nameKey] : escapeHTML(rev.name || "");
+        const body = rev.textKey ? t[rev.textKey] : escapeHTML(rev.text || "");
+        const initial = author.trim().charAt(0).toUpperCase() || "F";
+        return `
+          <div class="fighter-frame bg-white dark:bg-kof-panel border border-slate-300 dark:border-kof-border border-s-4 border-s-kof-red p-5 shadow-md" style="transition-delay:${idx * 90}ms">
+            <div class="flex items-start justify-between gap-3 mb-2">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-kof-red text-white font-black flex items-center justify-center kof-skew"><span class="kof-unskew">${initial}</span></div>
+                <div>
+                  <h4 class="font-black text-slate-900 dark:text-white text-sm">${author}</h4>
+                  <span class="text-[11px] text-slate-400">${rev.date || ""}</span>
+                </div>
+              </div>
+              <div class="flex items-center gap-0.5">${renderStarsHTML(rev.rating, "w-4 h-4")}</div>
+            </div>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${body}</p>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function applyLanguage(lang) {
+      if (!TRANSLATIONS[lang]) return;
+      currentLang = lang;
+      safeSet("fatin_lang", lang);
+
+      const t = TRANSLATIONS[lang];
+      const isRTL = lang === "ar";
+      document.documentElement.lang = lang;
+      document.documentElement.dir = isRTL ? "rtl" : "ltr";
+      document.body.setAttribute("data-lang", lang);
+      document.title = t.pageTitle;
+      document.getElementById("current-lang-label").textContent = lang.toUpperCase();
+
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (t[key] !== undefined) el.innerHTML = t[key];
+      });
+      document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
+        const key = el.getAttribute("data-i18n-placeholder");
+        if (t[key] !== undefined) el.setAttribute("placeholder", t[key]);
+      });
+      document.querySelectorAll("[data-i18n-title]").forEach((el) => {
+        const key = el.getAttribute("data-i18n-title");
+        if (t[key] !== undefined) el.setAttribute("title", t[key]);
+      });
+
+      renderCoaches();
+      renderChampions();
+      renderReviews();
+      updateWhatsAppLink();
+      renderAllIcons();
+      updateStarPickerUI();
+      initScrollReveal();
+    }
+
+    function reloadFromStart() {
+      const icon = document.getElementById("refresh-icon");
+      if (icon) { icon.classList.remove("spin-once"); void icon.offsetWidth; icon.classList.add("spin-once"); }
+      document.querySelectorAll(".reveal-item").forEach((el) => el.classList.remove("is-visible"));
+      document.querySelectorAll(".nav-space-drop, .nav-space-drop-straight").forEach((el) => {
+        el.style.animation = "none";
+        void el.offsetWidth;
+        el.style.animation = "";
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      showToast(TRANSLATIONS[currentLang].reloadToast, "info");
+      setTimeout(() => {
+        document.getElementById("mobile-menu").classList.add("hidden");
+        document.getElementById("lang-dropdown").classList.add("hidden");
+        initScrollReveal();
+      }, 320);
+    }
+
+    document.getElementById("refresh-btn").addEventListener("click", reloadFromStart);
+    document.getElementById("brand-reload-btn").addEventListener("click", reloadFromStart);
+
+    const savedTheme = safeGet("fatin_theme", "dark");
+    applyTheme(savedTheme === "light" ? "light" : "dark");
+
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+      applyTheme(document.documentElement.classList.contains("dark") ? "light" : "dark");
+    });
+
+    const langBtn = document.getElementById("lang-menu-btn");
+    const langDropdown = document.getElementById("lang-dropdown");
+    langBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      langDropdown.classList.toggle("hidden");
+    });
+    document.querySelectorAll(".lang-opt").forEach((opt) => {
+      opt.addEventListener("click", () => {
+        applyLanguage(opt.dataset.langSelect);
+        langDropdown.classList.add("hidden");
+      });
+    });
+    document.addEventListener("click", (e) => {
+      if (!langDropdown.contains(e.target) && !langBtn.contains(e.target)) langDropdown.classList.add("hidden");
+    });
+
+    const mobileBtn = document.getElementById("mobile-menu-btn");
+    const mobileMenu = document.getElementById("mobile-menu");
+    mobileBtn.addEventListener("click", () => mobileMenu.classList.toggle("hidden"));
+    document.querySelectorAll(".mobile-nav-link").forEach((link) => link.addEventListener("click", () => mobileMenu.classList.add("hidden")));
+
+    document.getElementById("registration-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const t = TRANSLATIONS[currentLang];
+      // Bot honeypot & rapid-submit cooldown check
+      if (document.getElementById("reg-honeypot")?.value) return;
+      const now = Date.now();
+      if (now - lastRegSubmit < 4000) return;
+
+      const name = sanitizeInput(document.getElementById("reg-name").value, 80);
+      const age = Number(document.getElementById("reg-age").value);
+      const phone = sanitizeInput(document.getElementById("reg-phone").value, 20);
+      const category = sanitizeInput(document.getElementById("reg-category").value, 20);
+      const belt = sanitizeInput(document.getElementById("reg-belt").value, 20);
+      const notes = sanitizeInput(document.getElementById("reg-notes").value, 400);
+
+      if (!name || !Number.isFinite(age) || age < 4 || age > 80 || !isValidPhone(phone)) {
+        showToast(t.regError, "error");
+        return;
+      }
+      lastRegSubmit = now;
+
+      const catSelect = document.getElementById("reg-category");
+      const beltSelect = document.getElementById("reg-belt");
+      const catText = catSelect.options[catSelect.selectedIndex]?.text || category;
+      const beltText = beltSelect.options[beltSelect.selectedIndex]?.text || belt;
+
+      const waTemplates = {
+        ar: [
+          "🥋 *طلب تسجيل جديد: جمعية فاتين للتايكواندو*",
+          "━━━━━━━━━━━━━━━━",
+          `👤 *الاسم الكامل:* ${name}`,
+          `🎂 *العمر:* ${age} سنة`,
+          `📞 *رقم الهاتف:* ${phone}`,
+          `🏷️ *الفئة:* ${catText}`,
+          `🥋 *المستوى / الحزام:* ${beltText}`,
+          notes ? `📝 *ملاحظات:* ${notes}` : "",
+          "━━━━━━━━━━━━━━━━",
+          "مرسَل من الموقع الرسمي للجمعية."
+        ],
+        en: [
+          "🥋 *New Registration: Fatine Taekwondo Association*",
+          "━━━━━━━━━━━━━━━━",
+          `👤 *Full Name:* ${name}`,
+          `🎂 *Age:* ${age}`,
+          `📞 *Phone:* ${phone}`,
+          `🏷️ *Category:* ${catText}`,
+          `🥋 *Level / Belt:* ${beltText}`,
+          notes ? `📝 *Notes:* ${notes}` : "",
+          "━━━━━━━━━━━━━━━━",
+          "Sent from the official website."
+        ],
+        fr: [
+          "🥋 *Nouvelle Inscription: Association Fatine Taekwondo*",
+          "━━━━━━━━━━━━━━━━",
+          `👤 *Nom complet :* ${name}`,
+          `🎂 *Âge :* ${age} ans`,
+          `📞 *Téléphone :* ${phone}`,
+          `🏷️ *Catégorie :* ${catText}`,
+          `🥋 *Niveau / Ceinture :* ${beltText}`,
+          notes ? `📝 *Notes :* ${notes}` : "",
+          "━━━━━━━━━━━━━━━━",
+          "Envoyé depuis le site officiel."
+        ],
+        es: [
+          "🥋 *Nueva Inscripción: Asociación Fatine Taekwondo*",
+          "━━━━━━━━━━━━━━━━",
+          `👤 *Nombre completo:* ${name}`,
+          `🎂 *Edad:* ${age} años`,
+          `📞 *Teléfono:* ${phone}`,
+          `🏷️ *Categoría:* ${catText}`,
+          `🥋 *Nivel / Cinturón:* ${beltText}`,
+          notes ? `📝 *Notas:* ${notes}` : "",
+          "━━━━━━━━━━━━━━━━",
+          "Enviado desde el sitio oficial."
+        ]
+      };
+
+      const msgLines = (waTemplates[currentLang] || waTemplates.ar).filter(Boolean).join("\n");
+      const waNumber = SITE_CONFIG.whatsappNumber.replace(/\D/g, "");
+      const waUrl = `https://wa.me/${waNumber}?text=${encodeURIComponent(msgLines)}`;
+
+      document.getElementById("reg-wa-direct-btn").href = waUrl;
+      document.getElementById("reg-success-text").textContent = t.regSuccess.replace("{name}", name);
+      document.getElementById("reg-success-box").classList.remove("hidden");
+      renderAllIcons();
+      e.target.reset();
+      showToast(t.regSuccess.replace("{name}", name), "success");
+      window.open(waUrl, "_blank", "noopener,noreferrer");
+    });
+
+    document.querySelectorAll("#star-picker .star-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        selectedStars = Number(btn.dataset.star);
+        updateStarPickerUI();
+      });
+    });
+
+    document.getElementById("review-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const t = TRANSLATIONS[currentLang];
+      // Bot honeypot & rapid-submit cooldown check
+      if (document.getElementById("rev-honeypot")?.value) return;
+      const now = Date.now();
+      if (now - lastRevSubmit < 3000) return;
+
+      const name = sanitizeInput(document.getElementById("rev-name").value, 60);
+      const text = sanitizeInput(document.getElementById("rev-comment").value, 400);
+      if (!name || !text) return;
+      lastRevSubmit = now;
+
+      reviews.unshift({ id: "rev-" + Date.now(), name, text, rating: selectedStars, date: new Date().toISOString().split("T")[0] });
+      safeSet("fatin_reviews", reviews);
+      renderReviews();
+      renderAllIcons();
+      initScrollReveal();
+      e.target.reset();
+      selectedStars = 5;
+      updateStarPickerUI();
+      showToast(t.revToast, "success");
+    });
+
+    // Interactive 3D Coverflow Gallery (Blurred side photos, crisp center photo, drag/swipe/keys)
+    let cfIndex = 0;
+    function renderCoverflow() {
+      const stage = document.getElementById("cf-stage");
+      const dotsWrap = document.getElementById("cf-dots");
+      const items = SITE_CONFIG.gallery || [];
+      if (!stage || !items.length) return;
+
+      stage.innerHTML = items.map((item, i) => `
+        <div class="cf-slide" data-cf-idx="${i}">
+          <img src="${item.src}" alt="${item.alt || ''}" style="object-position:${item.pos || 'center center'};" />
+        </div>
+      `).join("");
+
+      dotsWrap.innerHTML = items.map((_, i) => `
+        <button type="button" data-cf-dot="${i}" class="h-2.5 rounded-full transition-all duration-300 bg-white/35 hover:bg-white/70 w-2.5" aria-label="Photo ${i + 1}"></button>
+      `).join("");
+
+      stage.querySelectorAll(".cf-slide").forEach((el) => {
+        el.addEventListener("click", () => {
+          const i = Number(el.dataset.cfIdx);
+          if (i !== cfIndex) {
+            cfIndex = i;
+            updateCoverflowPositions();
+          }
+        });
+      });
+
+      dotsWrap.querySelectorAll("[data-cf-dot]").forEach((dot) => {
+        dot.addEventListener("click", () => {
+          cfIndex = Number(dot.dataset.cfDot);
+          updateCoverflowPositions();
+        });
+      });
+
+      updateCoverflowPositions();
+    }
+
+    function updateCoverflowPositions() {
+      const stage = document.getElementById("cf-stage");
+      const items = SITE_CONFIG.gallery || [];
+      const total = items.length;
+      if (!stage || !total) return;
+
+      const isMobile = window.innerWidth < 640;
+      const spread1 = isMobile ? 95 : 270;
+      const spread2 = isMobile ? 155 : 430;
+
+      stage.querySelectorAll(".cf-slide").forEach((slide, i) => {
+        let diff = i - cfIndex;
+        if (diff > total / 2) diff -= total;
+        if (diff < -total / 2) diff += total;
+
+        const absDiff = Math.abs(diff);
+        slide.classList.toggle("is-active", diff === 0);
+
+        if (diff === 0) {
+          slide.style.transform = "translateX(0px) scale(1) translateZ(80px)";
+          slide.style.zIndex = "30";
+          slide.style.opacity = "1";
+          slide.style.filter = "blur(0px) brightness(1)";
+        } else if (absDiff === 1) {
+          const dir = diff > 0 ? 1 : -1;
+          slide.style.transform = `translateX(${dir * spread1}px) scale(0.84) rotateY(${-dir * 16}deg)`;
+          slide.style.zIndex = "20";
+          slide.style.opacity = "0.78";
+          slide.style.filter = "blur(4px) brightness(0.65)";
+        } else if (absDiff === 2) {
+          const dir = diff > 0 ? 1 : -1;
+          slide.style.transform = `translateX(${dir * spread2}px) scale(0.68) rotateY(${-dir * 26}deg)`;
+          slide.style.zIndex = "10";
+          slide.style.opacity = "0.42";
+          slide.style.filter = "blur(7px) brightness(0.45)";
+        } else {
+          slide.style.transform = "translateX(0px) scale(0.5)";
+          slide.style.zIndex = "1";
+          slide.style.opacity = "0";
+          slide.style.filter = "blur(10px)";
+        }
+      });
+
+      const backdrop = document.getElementById("cf-backdrop");
+      if (backdrop && items[cfIndex]) backdrop.src = items[cfIndex].src;
+
+      const counter = document.getElementById("cf-counter");
+      if (counter) counter.textContent = `${cfIndex + 1} / ${total}`;
+
+      document.querySelectorAll("[data-cf-dot]").forEach((dot, i) => {
+        if (i === cfIndex) {
+          dot.classList.add("bg-kof-amber", "w-7");
+          dot.classList.remove("bg-white/35", "w-2.5");
+        } else {
+          dot.classList.remove("bg-kof-amber", "w-7");
+          dot.classList.add("bg-white/35", "w-2.5");
+        }
+      });
+    }
+
+    function cfStep(delta) {
+      const total = (SITE_CONFIG.gallery || []).length;
+      if (!total) return;
+      cfIndex = (cfIndex + delta + total) % total;
+      updateCoverflowPositions();
+    }
+
+    document.getElementById("cf-prev-btn")?.addEventListener("click", () => cfStep(-1));
+    document.getElementById("cf-next-btn")?.addEventListener("click", () => cfStep(1));
+
+    // Touch swipe & mouse drag support on the coverflow card
+    (function bindCoverflowSwipe() {
+      const stage = document.getElementById("cf-stage");
+      if (!stage) return;
+      let startX = null;
+      stage.addEventListener("pointerdown", (e) => { startX = e.clientX; });
+      stage.addEventListener("pointerup", (e) => {
+        if (startX === null) return;
+        const dx = e.clientX - startX;
+        if (Math.abs(dx) > 36) {
+          // Physical drag: swipe/drag right -> previous photo, swipe/drag left -> next photo (all languages)
+          if (dx > 0) cfStep(-1);
+          else cfStep(1);
+        }
+        startX = null;
+      });
+      stage.addEventListener("pointercancel", () => { startX = null; });
+    })();
+
+    window.addEventListener("resize", updateCoverflowPositions);
+    document.addEventListener("keydown", (e) => {
+      if (!document.getElementById("fighter-modal").classList.contains("hidden")) return;
+      if (e.key === "ArrowLeft") cfStep(-1);
+      if (e.key === "ArrowRight") cfStep(1);
+    });
+
+    // Smooth Scroll-Reactive Animation (Progress bar + Hero Emblem Parallax)
+    let scrollTicking = false;
+    let lastScrollY = 0;
+    function updateScrollEffects() {
+      const scrollY = window.scrollY || window.pageYOffset;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = docHeight > 0 ? Math.min(100, Math.max(0, (scrollY / docHeight) * 100)) : 0;
+      const bar = document.getElementById("scroll-progress-bar");
+      if (bar) bar.style.width = `${progress}%`;
+
+      const heroImg = document.getElementById("hero-banner-img");
+      if (heroImg && scrollY < window.innerHeight * 1.2) {
+        const shift = scrollY * 0.22;
+        const scale = 1 + Math.min(0.12, scrollY / 4500);
+        heroImg.style.transform = `translateY(${shift}px) scale(${scale})`;
+      }
+
+      // Live Taekwondo Belt color progression tied to scroll %
+      const beltSwatch = document.getElementById("tkd-belt-swatch");
+      const beltLabel = document.getElementById("tkd-belt-label");
+      if (beltSwatch && beltLabel) {
+        const belts = [
+          { min: 0, color: "#FFFFFF", border: "#94A3B8", name: "White" },
+          { min: 18, color: "#FACC15", border: "#CA8A04", name: "Yellow" },
+          { min: 36, color: "#22C55E", border: "#15803D", name: "Green" },
+          { min: 55, color: "#3B82F6", border: "#1D4ED8", name: "Blue" },
+          { min: 74, color: "#EF4444", border: "#B91C1C", name: "Red" },
+          { min: 90, color: "#111827", border: "#FFB703", name: "Black" }
+        ];
+        let activeBelt = belts[0];
+        for (const b of belts) { if (progress >= b.min) activeBelt = b; }
+        beltSwatch.style.backgroundColor = activeBelt.color;
+        beltSwatch.style.borderColor = activeBelt.border;
+        beltSwatch.style.boxShadow = progress >= 90 ? "0 0 12px rgba(255,183,3,0.7)" : "none";
+        beltLabel.textContent = `${Math.round(progress)}%`;
+      }
+
+      // Scroll-glide Taekwondo kick silhouette inside gallery section
+      const kickEl = document.getElementById("tkd-kick-parallax");
+      if (kickEl) {
+        const glideX = (progress - 50) * 3.2;
+        kickEl.style.transform = `translateX(${glideX}px) rotate(${(progress - 50) * 0.08}deg)`;
+      }
+
+      // Auto-hide navbar on scroll down, show immediately on scroll up or near top
+      const navbar = document.getElementById("navbar");
+      const mobileMenuEl = document.getElementById("mobile-menu");
+      const menuOpen = mobileMenuEl && !mobileMenuEl.classList.contains("hidden");
+      if (navbar && !menuOpen) {
+        if (scrollY <= 80) {
+          navbar.style.transform = "translateY(0)";
+        } else if (scrollY > lastScrollY + 6) {
+          navbar.style.transform = "translateY(-105%)";
+        } else if (scrollY < lastScrollY - 6) {
+          navbar.style.transform = "translateY(0)";
+        }
+      }
+      lastScrollY = scrollY;
+
+      scrollTicking = false;
+    }
+
+    window.addEventListener("scroll", () => {
+      if (!scrollTicking) {
+        window.requestAnimationFrame(updateScrollEffects);
+        scrollTicking = true;
+      }
+    }, { passive: true });
+
+    document.getElementById("tkd-scroll-widget")?.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+    renderCoverflow();
+    updateScrollEffects();
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+    applySiteConfig();
+    applyLanguage(currentLang);
+    renderAllIcons();
+    window.addEventListener('DOMContentLoaded', renderAllIcons);
+    window.addEventListener('load', renderAllIcons);
+  </script>
+</body>
+</html>
